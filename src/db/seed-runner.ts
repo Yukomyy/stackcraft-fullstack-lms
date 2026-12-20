@@ -2,6 +2,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { SEED_SOURCES } from "@/db/seed-sources";
 import { SEED_CATEGORIES, SEED_COURSES_PART_A } from "@/db/seed-courses-a";
 import { SEED_COURSES_PART_B } from "@/db/seed-courses-b";
+import { EXTRA_COURSE_MODULES, SEED_COURSES_PART_C } from "@/db/seed-courses-c";
 import {
   SEED_LEARNING_PATHS,
   SEED_PROJECTS,
@@ -115,7 +116,14 @@ export function seedDatabase(
     }
 
     // 5. Courses, Tags, Modules, Lessons, Lesson Resources
-    const allCourses = [...SEED_COURSES_PART_A, ...SEED_COURSES_PART_B];
+    const allCourses = [
+      ...SEED_COURSES_PART_A,
+      ...SEED_COURSES_PART_B,
+      ...SEED_COURSES_PART_C,
+    ].map((c) => {
+      const extraMods = EXTRA_COURSE_MODULES[c.slug];
+      return extraMods ? { ...c, modules: [...c.modules, ...extraMods] } : c;
+    });
     const courseIdBySlug = new Map<string, number>();
     const firstLessonByCourseSlug = new Map<string, number>();
 
@@ -209,6 +217,12 @@ export function seedDatabase(
       const courseId = cRow.id;
       courseIdBySlug.set(course.slug, courseId);
 
+      // Keep total estimated_minutes synced when new modules/lessons are added
+      db.prepare("UPDATE courses SET estimated_minutes = ? WHERE id = ?").run(
+        totalMinutes,
+        courseId
+      );
+
       // Tags
       for (const tagName of course.tags) {
         const tSlug = slugify(tagName);
@@ -217,21 +231,24 @@ export function seedDatabase(
         insertCourseTag.run(courseId, tRow.id);
       }
 
-      // Skip recreating modules if already seeded
-      const existingModCount = (
-        db.prepare("SELECT COUNT(*) as count FROM modules WHERE course_id = ?").get(courseId) as {
-          count: number;
-        }
-      ).count;
+      // Idempotently upsert every module & lesson so curriculum expansions apply safely
+      course.modules.forEach((mod, mIdx) => {
+        const existingMod = db
+          .prepare("SELECT id FROM modules WHERE course_id = ? AND title = ?")
+          .get(courseId, mod.title) as { id: number } | undefined;
 
-      if (existingModCount === 0) {
-        course.modules.forEach((mod, mIdx) => {
-          const modRes = insertModule.run(courseId, mod.title, mod.description, mIdx + 1);
-          const moduleId = Number(modRes.lastInsertRowid);
+        const moduleId = existingMod
+          ? existingMod.id
+          : Number(insertModule.run(courseId, mod.title, mod.description, mIdx + 1).lastInsertRowid);
 
-          mod.lessons.forEach((les, lIdx) => {
-            const enh = getLessonEnhancement(les.slug);
-            const ytParsed = parseYouTubeUrl(enh?.youtubeUrl);
+        mod.lessons.forEach((les, lIdx) => {
+          const enh = getLessonEnhancement(les.slug);
+          const ytParsed = parseYouTubeUrl(enh?.youtubeUrl);
+          const existingLes = db
+            .prepare("SELECT id FROM lessons WHERE slug = ?")
+            .get(les.slug) as { id: number } | undefined;
+
+          if (!existingLes) {
             const lesRes = insertLesson.run(
               moduleId,
               les.title,
@@ -267,26 +284,23 @@ export function seedDatabase(
                 );
               }
             }
-          });
-        });
-      } else {
-        // Backfill YouTube metadata on existing seeded lessons
-        for (const mod of course.modules) {
-          for (const les of mod.lessons) {
-            const enh = getLessonEnhancement(les.slug);
-            if (!enh) continue;
-            const ytParsed = parseYouTubeUrl(enh.youtubeUrl);
-            updateLessonYt.run(
-              ytParsed.embedUrl,
-              ytParsed.watchUrl ?? enh.youtubeUrl,
-              enh.youtubeTitle,
-              enh.youtubeChannel,
-              enh.youtubeDuration,
-              les.slug
-            );
+          } else {
+            if (!firstLessonByCourseSlug.has(course.slug)) {
+              firstLessonByCourseSlug.set(course.slug, existingLes.id);
+            }
+            if (enh) {
+              updateLessonYt.run(
+                ytParsed.embedUrl,
+                ytParsed.watchUrl ?? enh.youtubeUrl,
+                enh.youtubeTitle,
+                enh.youtubeChannel,
+                enh.youtubeDuration,
+                les.slug
+              );
+            }
           }
-        }
-      }
+        });
+      });
     }
 
     // 6. Learning Paths
@@ -318,7 +332,11 @@ export function seedDatabase(
       lp.courseSlugs.forEach((cSlug, cIdx) => {
         const cId = courseIdBySlug.get(cSlug);
         if (cId) {
-          insertPathCourse.run(lpRow.id, cId, cIdx + 1);
+          db.prepare(
+            `INSERT INTO learning_path_courses (learning_path_id, course_id, sort_order)
+             VALUES (?, ?, ?)
+             ON CONFLICT(learning_path_id, course_id) DO UPDATE SET sort_order = excluded.sort_order`
+          ).run(lpRow.id, cId, cIdx + 1);
         }
       });
     });

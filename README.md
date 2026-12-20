@@ -27,7 +27,7 @@
   - Interactive MCQ and short-answer quizzes with deterministic server-side grading, pass/fail thresholds, detailed per-question explanations, and attempt history.
   - Safe coding exercises in **Code Review & Rubric Self-Assessment** mode with model solution comparison (no unsafe arbitrary code execution on the app server).
 - **Project-Based Learning Lab (`/projects`)**:
-  - 6 fullstack portfolio project specifications with requirements, technical architecture, database design guidance, interactive milestone checklists, testing/deployment/portfolio guides, and sanitized GitHub/demo URL submissions.
+  - 10 fullstack portfolio project specifications with requirements, technical architecture, database design guidance, interactive milestone checklists, testing/deployment/portfolio guides, and sanitized GitHub/demo URL submissions.
 - **Admin & Instructor CMS (`/admin`)**:
   - Role-protected (`admin` / `instructor`) App Shell for managing Courses, Categories, Modules, Lessons, Quizzes, Source Attribution Registry, Draft/Review/Published/Archived workflows, User RBAC management (`admin` only), and transactional **JSON / CSV bulk content import**.
 
@@ -38,9 +38,10 @@
 Every number displayed in the platform comes directly from SQLite (`data/stackcraft.db`):
 - **13 Curriculum Tracks** (Track 01 Computer Science Fundamentals → Track 13 Project-Based Learning)
 - **4 Career Learning Paths** (*Fullstack TypeScript & Next.js*, *Backend PHP 8 & Laravel Fullstack*, *Frontend Modern & UI/UX Engineer*, *Fullstack + Data & AI Applications*)
-- **14 Complete Published Courses** · **28 Modules** · **50 Full 12-Section Lessons**
-- **25 Verified External Source References** (MDN, web.dev, React Docs, Next.js Docs, TypeScript Handbook, Tailwind CSS, Node.js, Express, PHP Manual, Laravel Docs, PostgreSQL, SQLite, Pro Git, GitHub Docs, OWASP, Playwright, Docker, NGINX, Python, FastAPI, freeCodeCamp, The Odin Project, JavaScript.info, Vue.js, roadmap.sh)
-- **8 Quizzes & Coding Exercises** · **6 Structured Portfolio Projects**
+- **17 Complete Published Courses** · **40 Modules** · **70 Full 12-Section Lessons** (100% with verified 2025–2026 YouTube videos + plain-Indonesian intuition + runnable Live CodeMirror 6 Workbenches)
+- **33 Verified External Source References** (MDN, web.dev, React Docs, Next.js Docs, TypeScript Handbook, Tailwind CSS, Vite, Node.js, Express, PHP Manual, Laravel Docs, PostgreSQL, SQLite, Prisma, MongoDB, Redis, OpenAPI, GraphQL, Pro Git, GitHub Docs, OWASP, Playwright, Docker, NGINX, AWS, Terraform, Python, FastAPI, freeCodeCamp, The Odin Project, JavaScript.info, Vue.js, roadmap.sh)
+- **14 Quizzes & Coding Exercises** · **10 Structured Portfolio Projects**
+- **36 Full Course Ultimate Playlists/Mega Courses** (segmented by `roadmap.sh` PDF + personal saved playlists + Excel) · **50/50 Tips, Trik & Fun Facts Vault** with full-resolution lightbox viewer
 
 ---
 

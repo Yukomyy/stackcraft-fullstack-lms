@@ -65,9 +65,12 @@ export const SEED_LEARNING_PATHS: SeedLearningPath[] = [
       "typescript-praktis-fullstack",
       "frontend-react-nextjs-app-router",
       "backend-nodejs-express-rest-api",
+      "backend-realtime-storage-oauth-graphql",
       "database-engineering-sql-postgresql",
       "software-engineering-git-clean-code-testing",
+      "system-design-scalability-architecture",
       "devops-linux-docker-nginx-security",
+      "cloud-aws-terraform-ansible-monitoring",
       "capstone-fullstack-production",
     ],
   },
@@ -85,9 +88,12 @@ export const SEED_LEARNING_PATHS: SeedLearningPath[] = [
       "html-semantik-modern-css-tailwind",
       "javascript-modern-dom-async",
       "backend-php8-laravel-fullstack",
+      "backend-realtime-storage-oauth-graphql",
       "database-engineering-sql-postgresql",
       "software-engineering-git-clean-code-testing",
+      "system-design-scalability-architecture",
       "devops-linux-docker-nginx-security",
+      "cloud-aws-terraform-ansible-monitoring",
       "capstone-fullstack-production",
     ],
   },
@@ -125,7 +131,9 @@ export const SEED_LEARNING_PATHS: SeedLearningPath[] = [
       "typescript-praktis-fullstack",
       "frontend-react-nextjs-app-router",
       "backend-nodejs-express-rest-api",
+      "backend-realtime-storage-oauth-graphql",
       "database-engineering-sql-postgresql",
+      "system-design-scalability-architecture",
       "data-engineering-analytics-python-sql",
       "ai-assisted-development-rag-apps",
       "capstone-fullstack-production",
@@ -569,6 +577,282 @@ class CourseController extends Controller
     passingScore: 100,
     questions: [],
   },
+  {
+    courseSlug: "backend-realtime-storage-oauth-graphql",
+    title: "Kuis Real-Time (SSE/WebSockets), Object Storage S3, OAuth 2.0 & Webhooks",
+    slug: "kuis-realtime-object-storage-oauth-webhooks",
+    description:
+      "Evaluasi desain fitur produksi: memilih protokol real-time, upload Presigned URL, Refresh Token Rotation, dan verifikasi Webhook HMAC.",
+    difficulty: "advanced",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Protokol mana yang paling ringan dan ideal untuk streaming jawaban AI token-per-token dari server ke browser (1 arah)?",
+        explanation:
+          "Server-Sent Events (SSE) berjalan di atas HTTP biasa dengan auto-reconnect bawaan dan sangat ringan untuk aliran satu arah dari server ke browser.",
+        answers: [
+          { answerText: "Server-Sent Events (SSE)", isCorrect: true },
+          { answerText: "FTP Binary Transfer", isCorrect: false },
+          { answerText: "UDP Multicast di browser", isCorrect: false },
+          { answerText: "Menyimpan file sementara lalu polling tiap 10ms", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Apa alasan utama menggunakan Presigned PUT URL untuk upload file 15 MB ke AWS S3/R2?",
+        explanation:
+          "Browser mengunggah langsung ke Object Storage dengan izin berbatas waktu tanpa menyumbat RAM/bandwidth server aplikasi dan tanpa membocorkan AWS Secret Key.",
+        answers: [
+          { answerText: "Agar file tersimpan di kolom BLOB database SQL", isCorrect: false },
+          { answerText: "Agar browser bisa upload langsung ke S3/R2 secara aman tanpa membebani server aplikasi", isCorrect: true },
+          { answerText: "Agar bucket S3 bisa dibuka public-write untuk semua orang", isCorrect: false },
+          { answerText: "Agar ekstensi file tidak perlu divalidasi", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Fungsi kriptografi Node.js apa yang wajib dipakai saat membandingkan signature HMAC webhook agar aman dari timing attack? (1 kata)",
+        explanation:
+          "`crypto.timingSafeEqual` membandingkan buffer dalam waktu konstan sehingga penyerang tidak bisa menebak byte signature dari selisih waktu respons.",
+        answers: [{ answerText: "timingSafeEqual", isCorrect: true }],
+      },
+    ],
+  },
+  {
+    courseSlug: "system-design-scalability-architecture",
+    title: "Kuis System Design, Skalabilitas & Software Maintenance ISO 14764",
+    slug: "kuis-system-design-scalability-iso14764",
+    description:
+      "Uji keputusan arsitektur produksi: Modular Monolith, Cache-Aside, Message Queue + DLQ, dan 4 pilar Maintenance ISO/IEC 14764.",
+    difficulty: "advanced",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Agar Load Balancer bisa mengarahkan request ke instance aplikasi mana pun tanpa membuat user ter-logout, di mana state sesi login wajib disimpan?",
+        explanation:
+          "Aplikasi di belakang Load Balancer harus stateless; simpan sesi pada store terpusat seperti Redis atau PostgreSQL.",
+        answers: [
+          { answerText: "Di variabel global RAM masing-masing instance Node.js", isCorrect: false },
+          { answerText: "Di store terpusat bersama seperti Redis atau Database SQL", isCorrect: true },
+          { answerText: "Di file lokal /tmp server", isCorrect: false },
+          { answerText: "Di URL query string setiap request", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Dalam ISO/IEC 14764, aktivitas meng-upgrade versi Node.js & React sebelum End-of-Life (EOL) termasuk kategori maintenance apa?",
+        explanation:
+          "Adaptive Maintenance memastikan aplikasi tetap kompatibel dengan perubahan lingkungan, OS, runtime, dan API pihak ketiga.",
+        answers: [
+          { answerText: "Corrective", isCorrect: false },
+          { answerText: "Adaptive", isCorrect: true },
+          { answerText: "Perfective", isCorrect: false },
+          { answerText: "Destructive", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Apa singkatan antrean khusus untuk menampung background job yang tetap gagal setelah batas retry maksimum tercapai? (3 huruf)",
+        explanation:
+          "DLQ (Dead-Letter Queue) menyimpan job gagal untuk diinvestigasi dan di-replay tanpa menyumbat antrean utama.",
+        answers: [{ answerText: "DLQ", isCorrect: true }],
+      },
+    ],
+  },
+  {
+    courseSlug: "cloud-aws-terraform-ansible-monitoring",
+    title: "Kuis Cloud AWS, Backup 3-2-1, Terraform & Ansible",
+    slug: "kuis-cloud-aws-backup321-iac",
+    description:
+      "Evaluasi keamanan jaringan VPC AWS, pengiriman email SES, aturan Backup 3-2-1, dan pemisahan peran Terraform vs Ansible.",
+    difficulty: "advanced",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Di dalam arsitektur VPC AWS, di mana database produksi (PostgreSQL/RDS) seharusnya ditempatkan?",
+        explanation:
+          "Database produksi wajib berada di Private Subnet tanpa IP publik dan hanya menerima koneksi dari Security Group server aplikasi.",
+        answers: [
+          { answerText: "Di Public Subnet dengan port 5432 terbuka ke 0.0.0.0/0", isCorrect: false },
+          { answerText: "Di Private Subnet yang hanya bisa diakses dari Security Group aplikasi", isCorrect: true },
+          { answerText: "Di dalam bucket S3 public-read", isCorrect: false },
+          { answerText: "Di DNS Route53 TXT record", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Apa makna angka '1' pada strategi Backup 3-2-1?",
+        explanation:
+          "Backup 3-2-1 berarti 3 salinan data, 2 media berbeda, dan minimal 1 salinan tersimpan off-site (di lokasi/vendor cloud berbeda).",
+        answers: [
+          { answerText: "Minimal 1 salinan tersimpan off-site di lokasi/vendor berbeda", isCorrect: true },
+          { answerText: "Hanya perlu backup 1 kali dalam setahun", isCorrect: false },
+          { answerText: "Cukup 1 folder backup di disk VPS yang sama", isCorrect: false },
+          { answerText: "Hanya 1 tabel terpenting yang di-backup", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Tool IaC mana yang bertugas melakukan provisioning resource cloud (VPC, EC2, S3) lewat file `.tf` dan perintah `plan`/`apply`? (1 kata)",
+        explanation:
+          "Terraform mengelola provisioning infrastruktur secara deklaratif, sedangkan Ansible mengelola konfigurasi di dalam OS server.",
+        answers: [{ answerText: "Terraform", isCorrect: true }],
+      },
+    ],
+  },
+  {
+    courseSlug: "ui-ux-design-system-figma-handoff",
+    title: "Kuis Aksesibilitas WCAG 2.2 AA & Design System Tokens",
+    slug: "kuis-uiux-wcag-design-tokens",
+    description:
+      "Uji ketajamanmu dalam kontras warna, navigasi keyboard, semantic CSS tokens, dan Figma handoff.",
+    difficulty: "beginner",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Berapa rasio kontras minimum standar WCAG 2.2 AA untuk teks paragraf ukuran normal?",
+        explanation:
+          "WCAG 2.2 AA mensyaratkan rasio kontras minimal 4.5:1 untuk teks normal dan 3:1 untuk teks besar.",
+        answers: [
+          { answerText: "2.0 : 1", isCorrect: false },
+          { answerText: "3.0 : 1", isCorrect: false },
+          { answerText: "4.5 : 1", isCorrect: true },
+          { answerText: "10.0 : 1", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Mengapa elemen tombol interaktif wajib memakai tag `<button>` daripada `<div onClick>`?",
+        explanation:
+          "`<button>` sudah membawa fokus keyboard Tab, aktivasi Enter/Space, dan peran semantik screen reader secara native.",
+        answers: [
+          { answerText: "Karena `<div>` tidak bisa diberi warna background", isCorrect: false },
+          { answerText: "Karena `<button>` otomatis mendukung keyboard Tab/Enter/Space dan screen reader", isCorrect: true },
+          { answerText: "Karena `<button>` menonaktifkan CSS Flexbox", isCorrect: false },
+          { answerText: "Tidak ada perbedaan sama sekali", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Media query CSS apa yang dipakai untuk menonaktifkan animasi berlebih bagi pengguna yang sensitif terhadap gerakan? (ketik propertinya)",
+        explanation:
+          "`prefers-reduced-motion` menghormati preferensi aksesibilitas OS pengguna.",
+        answers: [{ answerText: "prefers-reduced-motion", isCorrect: true }],
+      },
+    ],
+  },
+  {
+    courseSlug: "data-engineering-analytics-python-sql",
+    title: "Kuis SQL Window Functions, ETL Idempoten & Analitik Produk",
+    slug: "kuis-data-engineering-window-etl",
+    description:
+      "Evaluasi pemahaman CTE, Window Functions (`ROW_NUMBER`/`LAG`), pipeline ETL idempoten, dan metrik produk anti-vanity.",
+    difficulty: "intermediate",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Apa perbedaan utama antara `GROUP BY` dan SQL Window Function (`OVER (PARTITION BY ...)`)?",
+        explanation:
+          "Window Function menghitung nilai agregasi/peringkat lintas baris tanpa menciutkan baris detail menjadi satu baris per grup.",
+        answers: [
+          { answerText: "Window Function mempertahankan setiap baris detail sambil menambahkan kolom hasil agregasi/peringkat", isCorrect: true },
+          { answerText: "Window Function hanya berjalan di MySQL 5", isCorrect: false },
+          { answerText: "GROUP BY tidak bisa digunakan bersama SUM()", isCorrect: false },
+          { answerText: "Window Function menghapus data duplikat secara permanen", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Apa ciri utama sebuah pipeline ETL yang bersifat idempoten?",
+        explanation:
+          "Pipeline idempoten menghasilkan angka akhir yang persis sama tanpa duplikasi walau dijalankan ulang berkali-kali pada data tanggal yang sama.",
+        answers: [
+          { answerText: "Selalu menambah baris duplikat setiap kali dijalankan ulang", isCorrect: false },
+          { answerText: "Aman dijalankan ulang berkali-kali pada periode yang sama tanpa menggandakan data (mis. pakai UPSERT)", isCorrect: true },
+          { answerText: "Menghapus seluruh tabel database sebelum insert", isCorrect: false },
+          { answerText: "Tidak memerlukan validasi skema", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Fungsi Window SQL apa yang mengambil nilai dari baris periode sebelumnya untuk menghitung pertumbuhan MoM/WoW? (1 kata)",
+        explanation:
+          "`LAG()` membaca nilai kolom dari baris sebelumnya sesuai urutan `ORDER BY` di dalam window.",
+        answers: [{ answerText: "LAG", isCorrect: true }],
+      },
+    ],
+  },
+  {
+    courseSlug: "ai-assisted-development-rag-apps",
+    title: "Kuis AI Coding Workflow, RAG Architecture & Security Guardrails",
+    slug: "kuis-ai-rag-guardrails",
+    description:
+      "Uji pemahaman arsitektur RAG, mencegah halusinasi lewat grounded citations, dan mengamankan API key LLM di backend.",
+    difficulty: "intermediate",
+    quizType: "quiz",
+    passingScore: 70,
+    questions: [
+      {
+        questionType: "mcq",
+        prompt:
+          "Di mana API Key penyedia LLM (Gemini/OpenAI/Anthropic) wajib disimpan pada aplikasi web fullstack?",
+        explanation:
+          "API Key tidak boleh masuk ke bundle frontend (`NEXT_PUBLIC_*`) — simpan eksklusif di environment server dan panggil melalui backend proxy endpoint.",
+        answers: [
+          { answerText: "Di variabel `NEXT_PUBLIC_API_KEY` agar mudah dipanggil dari browser", isCorrect: false },
+          { answerText: "Eksklusif di environment server dan dipanggil lewat backend proxy API yang terproteksi rate limiter", isCorrect: true },
+          { answerText: "Di file README.md agar rekan tim mudah menyalin", isCorrect: false },
+          { answerText: "Di localStorage browser", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "mcq",
+        prompt:
+          "Mengapa sistem RAG sebaiknya menggunakan Hybrid Retrieval (keyword/BM25 + vector similarity)?",
+        explanation:
+          "Vector search unggul pada makna semantik, sementara keyword/BM25 unggul pada istilah eksak seperti kode error, SKU, dan nama fungsi.",
+        answers: [
+          { answerText: "Untuk menggabungkan keunggulan pencarian makna semantik dan pencocokan istilah/kode eksak", isCorrect: true },
+          { answerText: "Agar tidak perlu melakukan chunking dokumen", isCorrect: false },
+          { answerText: "Agar LLM bebas mengarang jawaban di luar konteks", isCorrect: false },
+          { answerText: "Untuk mematikan sitasi sumber", isCorrect: false },
+        ],
+      },
+      {
+        questionType: "short_answer",
+        prompt:
+          "Istilah teknik memecah dokumen panjang menjadi potongan kecil ber-overlap sebelum dibuat embedding di pipeline RAG? (1 kata)",
+        explanation:
+          "Chunking memecah dokumen menjadi potongan terukur agar relevan saat diambil retrieval dan muat dalam context window.",
+        answers: [{ answerText: "Chunking", isCorrect: true }],
+      },
+    ],
+  },
 ];
 
 export const SEED_PROJECTS: SeedProject[] = [
@@ -865,5 +1149,193 @@ export const SEED_PROJECTS: SeedProject[] = [
     portfolioGuide:
       "Dokumentasikan hasil Golden Evaluation Set (sebelum vs sesudah tuning ukuran chunk) di README.",
     stack: ["TypeScript", "Next.js", "Python/Node", "RAG", "SQLite/pgvector"],
+  },
+  {
+    courseSlug: "database-engineering-sql-postgresql",
+    title: "High-Performance SQL Schema & Query Tuning Lab (100k+ Rows)",
+    slug: "project-sql-schema-tuning-100k",
+    difficulty: "intermediate",
+    problemStatement:
+      "Rancang skema PostgreSQL/SQLite 3NF untuk sistem inventaris & transaksi multi-cabang berisi 100.000+ baris data dummy, lalu optimalkan 5 query laporan berat dari >500ms menjadi <15ms dengan bukti `EXPLAIN ANALYZE`.",
+    requirements: [
+      "ERD ternormalisasi 3NF dengan Foreign Key, CHECK constraint, dan transaksi ACID pengurangan stok",
+      "Skrip seed idempoten menghasilkan 100.000+ baris transaksi realistis",
+      "Perbandingan tertulis `EXPLAIN ANALYZE` sebelum & sesudah penambahan composite B-Tree index",
+      "Migrasi non-destruktif (Expand-and-Contract) tercatat rapi di folder `migrations/`",
+    ],
+    architectureNotes:
+      "Fokus pada layer database dan benchmark skrip SQL/Node; ukur p50/p95 latency query sebelum dan sesudah optimasi.",
+    databaseDesignNotes:
+      "Tabel `branches`, `products`, `inventory_stocks(branch_id, product_id, qty)`, `orders`, `order_items`, dan index `(branch_id, created_at DESC)`.",
+    milestones: [
+      {
+        id: "m1",
+        title: "ERD 3NF & Seeder 100k Baris",
+        tasks: [
+          "Tulis DDL lengkap dengan Foreign Key dan CHECK (qty >= 0)",
+          "Jalankan seeder 100.000 transaksi realistis lintas 12 bulan",
+        ],
+      },
+      {
+        id: "m2",
+        title: "Benchmark EXPLAIN ANALYZE & Indexing",
+        tasks: [
+          "Catat waktu eksekusi 5 query sebelum indexing (Full Table Scan)",
+          "Tambahkan composite index dan dokumentasikan penurunan latency & scan rows",
+        ],
+      },
+    ],
+    expectedOutput:
+      "Repositori migrasi SQL + laporan benchmark performa yang menunjukkan pemahaman mendalam database engineering.",
+    testingGuide:
+      "Uji transaksi konkuren pengurangan stok terakhir agar tidak pernah menghasilkan stok negatif (`CHECK (qty >= 0)`).",
+    deploymentGuide:
+      "Jalankan PostgreSQL via Docker Compose lengkap dengan cron `pg_dump` backup terkompresi.",
+    portfolioGuide:
+      "Tampilkan tabel perbandingan `Before vs After` (ms & plan type) di README sebagai bukti konkret.",
+    stack: ["PostgreSQL", "SQL", "Prisma/Drizzle", "Indexing", "Docker"],
+  },
+  {
+    courseSlug: "backend-realtime-storage-oauth-graphql",
+    title: "Real-Time Team Helpdesk + S3 File Attachment & Payment Webhook",
+    slug: "project-realtime-helpdesk-s3-webhook",
+    difficulty: "advanced",
+    problemStatement:
+      "Bangun aplikasi helpdesk/ticketing real-time (terinspirasi pola mobile UX internal tools) dengan live notifikasi SSE/WebSocket, upload lampiran gambar aman lewat Presigned URL Object Storage, pemisahan balasan publik vs catatan internal, dan simulasi webhook billing terverifikasi HMAC.",
+    requirements: [
+      "Live notifikasi tiket baru memakai SSE atau WebSocket + auto-reconnect",
+      "Upload lampiran bukti gambar/PDF memakai Presigned URL (validasi whitelist MIME & batas 5 MB, nama file UUID)",
+      "Pemisahan ketat tab Balasan User vs Catatan Internal khusus role teknisi/admin",
+      "Endpoint webhook billing dengan verifikasi HMAC-SHA256 `timingSafeEqual` + tabel `processed_webhooks` idempoten",
+    ],
+    architectureNotes:
+      "Pisahkan API REST + SSE stream + Presigned Upload service; gunakan Redis Pub/Sub jika menjalankan >1 worker.",
+    databaseDesignNotes:
+      "Tabel `tickets`, `ticket_messages(is_internal)`, `attachments(object_key, mime_type, size_bytes)`, dan `processed_webhooks(event_id UNIQUE)`.",
+    milestones: [
+      {
+        id: "m1",
+        title: "Ticketing CRUD + Live Stream SSE",
+        tasks: [
+          "Implementasikan status tiket (`open`, `in_progress`, `pending`, `resolved`) dan pemisahan pesan internal",
+          "Tambahkan stream SSE notifikasi real-time ke dashboard teknisi",
+        ],
+      },
+      {
+        id: "m2",
+        title: "Presigned Upload S3/MinIO & HMAC Webhook",
+        tasks: [
+          "Integrasikan upload file langsung ke MinIO/R2/S3 via Presigned URL",
+          "Implementasikan verifikasi signature HMAC + tes pengiriman webhook duplikat 2x",
+        ],
+      },
+    ],
+    expectedOutput:
+      "Aplikasi helpdesk real-time siap produksi dengan keamanan upload & webhook tingkat enterprise.",
+    testingGuide:
+      "Tulis integration test yang memastikan user biasa tidak pernah menerima `ticket_messages` dengan `is_internal = 1`, dan webhook duplikat tidak menggandakan mutasi.",
+    deploymentGuide:
+      "Deploy bersama MinIO/Cloudflare R2 dan pasang NGINX dengan `X-Accel-Buffering: no` untuk SSE.",
+    portfolioGuide:
+      "Rekam demo split-screen 2 browser yang menampilkan notifikasi real-time instan tanpa refresh.",
+    stack: ["TypeScript", "Next.js/Express", "SSE/WebSockets", "S3/R2", "HMAC Webhooks"],
+  },
+  {
+    courseSlug: "cloud-aws-terraform-ansible-monitoring",
+    title: "Production Cloud Infrastructure Blueprint (Docker, CI/CD, Terraform & Backup 3-2-1)",
+    slug: "project-cloud-iac-monitoring-blueprint",
+    difficulty: "advanced",
+    problemStatement:
+      "Bangun repositori infrastruktur produksi yang dapat mereplikasi environment server fullstack secara otomatis: Dockerfile multi-stage, GitHub Actions CI, definisi Terraform (VPC/EC2/S3 private), Ansible Playbook hardening, konfigurasi Monit, dan skrip Backup 3-2-1.",
+    requirements: [
+      "Dockerfile multi-stage non-root user + `docker-compose.yml` produksi lengkap healthcheck",
+      "Workflow GitHub Actions CI (lint, typecheck, test, build, dan `terraform validate`)",
+      "Kode Terraform modular (bucket S3 private + Security Group ketat tanpa port DB publik)",
+      "Ansible Playbook idempoten (UFW firewall, Docker, NGINX) + skrip cron Backup 3-2-1 + uji restore",
+    ],
+    architectureNotes:
+      "Simpan semua konfigurasi infrastruktur dalam kode (IaC) tanpa satu pun secret hardcoded; pisahkan variabel dev vs prod.",
+    databaseDesignNotes:
+      "Database PostgreSQL terisolasi di jaringan internal/private subnet dengan volume persisten dan jadwal `pg_dump` terkompresi ke off-site storage.",
+    milestones: [
+      {
+        id: "m1",
+        title: "Container Hardening & CI Pipeline",
+        tasks: [
+          "Tulis Dockerfile multi-stage berukuran ramping dengan user non-root",
+          "Pastikan GitHub Actions CI berjalan hijau pada setiap Pull Request",
+        ],
+      },
+      {
+        id: "m2",
+        title: "Terraform, Ansible, Monit & Backup 3-2-1",
+        tasks: [
+          "Tulis definisi Terraform + validasi dengan `terraform fmt` & `terraform validate`",
+          "Tambahkan Ansible Playbook, rule Monit `/api/health`, dan skrip backup + restore",
+        ],
+      },
+    ],
+    expectedOutput:
+      "Template DevOps & IaC siap pakai yang membuktikan kompetensi Cloud & Deployment standar industri.",
+    testingGuide:
+      "Jalankan `docker compose up --build`, uji endpoint `/api/health`, dan verifikasi skrip restore database pada container kosong.",
+    deploymentGuide:
+      "Jalankan `terraform plan` sebelum apply dan pastikan AWS Billing Alarm aktif.",
+    portfolioGuide:
+      "Sertakan diagram arsitektur jaringan VPC + alur CI/CD di README proyek.",
+    stack: ["Docker", "GitHub Actions", "NGINX", "AWS", "Terraform", "Ansible", "Monit"],
+  },
+  {
+    courseSlug: "capstone-fullstack-production",
+    title: "Fullstack Production SaaS Capstone (End-to-End Vertical Slice)",
+    slug: "project-fullstack-production-saas-capstone",
+    difficulty: "advanced",
+    problemStatement:
+      "Gabungkan seluruh 13 track menjadi satu produk SaaS Fullstack nyata (misal LMS, Booking/POS, atau Manajemen Inventaris) lengkap dari ERD, Auth & RBAC, UI responsif 375px–1440px, API teruji, observability, hingga deployment publik dan studi kasus wawancara.",
+    requirements: [
+      "Spec tertulis (Mini-PRD + ERD + Daftar Endpoint) sebelum implementasi kode",
+      "Auth aman + RBAC + minimal 3 fitur inti end-to-end persisten di database relasional",
+      "Uji otomatis (Unit + Integration + E2E Playwright) hijau di GitHub Actions CI",
+      "Pre-launch quality gate: 0 error console, responsif 375px–1440px, `APP_DEBUG=false`, health check & backup",
+    ],
+    architectureNotes:
+      "Bangun sebagai Modular Monolith stateless (Next.js App Router atau React + Laravel/Express) dengan pemisahan layer service/repository yang bersih.",
+    databaseDesignNotes:
+      "Minimal 6–10 tabel ternormalisasi lengkap foreign keys, index pada kolom filter utama, dan file migrasi + seeder idempoten.",
+    milestones: [
+      {
+        id: "m1",
+        title: "Mini-PRD, ERD & Vertical Slice #1 (Auth + Core Entity)",
+        tasks: [
+          "Tulis spesifikasi singkat, ERD, dan skema migrasi awal",
+          "Selesaikan alur login/RBAC + 1 fitur CRUD utama sampai lulus reload F5",
+        ],
+      },
+      {
+        id: "m2",
+        title: "Core Features, Testing & Performance Gate",
+        tasks: [
+          "Lengkapi fitur inti ke-2 & ke-3 serta tombol export/analytics",
+          "Tambahkan automated test suite + audit Core Web Vitals & WCAG AA",
+        ],
+      },
+      {
+        id: "m3",
+        title: "Production Deploy & Technical Interview Case Study",
+        tasks: [
+          "Deploy ke server/cloud dengan HTTPS, monitoring `/api/health`, dan Backup 3-2-1",
+          "Tulis README studi kasus lengkap arsitektur, trade-off, dan hasil benchmark",
+        ],
+      },
+    ],
+    expectedOutput:
+      "Produk Fullstack Production utuh yang siap dipresentasikan dalam technical interview maupun magang/kerja.",
+    testingGuide:
+      "Jalankan full test suite (`typecheck`, unit/integration, E2E) serta smoke test manual di HP 375px sebelum publikasi.",
+    deploymentGuide:
+      "Deploy via Docker + NGINX atau Vercel/VPS dengan pipeline CI/CD GitHub Actions otomatis.",
+    portfolioGuide:
+      "Siapkan penjelasan 5 menit: masalah bisnis -> desain database/arsitektur -> bug tersulit yang pernah kamu pecahkan -> rencana scaling.",
+    stack: ["TypeScript", "Next.js/Laravel", "PostgreSQL/SQLite", "Docker", "Playwright", "CI/CD"],
   },
 ];

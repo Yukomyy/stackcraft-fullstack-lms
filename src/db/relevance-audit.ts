@@ -235,6 +235,46 @@ const COURSE_AUDITS: Record<string, RelevanceAuditInfo> = {
       url: "https://www.youtube.com/watch?v=6ChzCaljcaI",
     },
   },
+  "backend-realtime-storage-oauth-graphql": {
+    status: "fresh_2025_2026",
+    badgeLabel: "Video Rilis 2025–2026 · Real-Time, S3 & OAuth",
+    targetVersion: "WebSockets · SSE · S3/R2 Presigned · OAuth 2.0 + PKCE · OpenAPI 3.1",
+    summary:
+      "Menutup celah kritis backend skala produksi: streaming SSE/WebSockets, direct upload S3/R2 tanpa membebani server, OAuth 2.0 + Refresh Token Rotation, GraphQL/OpenAPI, dan Webhook HMAC idempoten.",
+    updates2026: [
+      "Untuk streaming AI & notifikasi 1-arah di 2026, **SSE** lebih hemat daripada WebSockets dan kompatibel langsung dengan Edge/Serverless.",
+      "Gunakan **Authorization Code + PKCE** untuk semua client OAuth 2.0 (Implicit Flow lama sudah tidak direkomendasikan lagi).",
+      "Selalu validasi webhook memakai `rawBody` + `crypto.timingSafeEqual` + tabel unik `event_id`.",
+    ],
+  },
+  "system-design-scalability-architecture": {
+    status: "fresh_2025_2026",
+    badgeLabel: "Video Rilis 2025–2026 · 20 Konsep System Design",
+    targetVersion: "Modular Monolith · Caching · Queues · OpenTelemetry · ISO 14764",
+    summary:
+      "Selaras 100% dengan 20 konsep inti System Design, 6 pilar Software Quality, dan 4 kategori maintenance ISO/IEC 14764.",
+    updates2026: [
+      "Mulai dari **Modular Monolith stateless** + Connection Pooling + Redis Cache sebelum mempertimbangkan Microservices.",
+      "Gunakan OpenTelemetry standar industri untuk menyatukan Logs, Metrics, dan Distributed Traces di Grafana/Sentry.",
+    ],
+  },
+  "cloud-aws-terraform-ansible-monitoring": {
+    status: "fresh_2025_2026",
+    badgeLabel: "Video Rilis 2025–2026 · AWS, Terraform & Ansible",
+    targetVersion: "AWS (IAM/VPC/EC2/S3/Route53/SES) · Monit · Prometheus · Terraform · Ansible",
+    summary:
+      "Melengkapi seluruh tahap Cloud & DevOps pada roadmap.sh Full Stack PDF ditambah strategi wajib Backup 3-2-1.",
+    updates2026: [
+      "Selalu pasang **AWS Budgets / Billing Alarm** & IAM Role sebelum membuat resource EC2/RDS pertama.",
+      "Simpan `terraform.tfstate` di remote backend terenkripsi + state locking — jangan pernah commit file `.tfstate` ke Git.",
+    ],
+    modernAlternative: {
+      title: "AWS Tutorial for Everyone in One Shot (10 Jam · Jul 2026)",
+      channel: "Telusko",
+      year: "2026",
+      url: "https://www.youtube.com/watch?v=KmsfUenqK4w",
+    },
+  },
 };
 
 export function getCourseRelevanceAudit(courseSlug: string): RelevanceAuditInfo {

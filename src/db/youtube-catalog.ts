@@ -1,3 +1,8 @@
+import {
+  EXPANSION_COURSE_YOUTUBE_MAP,
+  EXPANSION_LESSON_ENHANCEMENTS,
+} from "@/db/youtube-catalog-expansion";
+
 export type WorkbenchMode = "web" | "js" | "sql" | "code";
 
 export interface CourseYouTubeMeta {
@@ -2102,9 +2107,9 @@ console.log(\`Skor Rilis: \${passed}/\${checks.length} (\${Math.round((passed / 
 };
 
 export function getLessonEnhancement(slug: string): LessonEnhancement | null {
-  return LESSON_ENHANCEMENTS[slug] ?? null;
+  return LESSON_ENHANCEMENTS[slug] ?? EXPANSION_LESSON_ENHANCEMENTS[slug] ?? null;
 }
 
 export function getCourseYouTube(slug: string): CourseYouTubeMeta | null {
-  return COURSE_YOUTUBE_MAP[slug] ?? null;
+  return COURSE_YOUTUBE_MAP[slug] ?? EXPANSION_COURSE_YOUTUBE_MAP[slug] ?? null;
 }

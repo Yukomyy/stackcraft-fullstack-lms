@@ -133,7 +133,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
     {
       href: "/projects",
       label: "Project Lab",
-      desc: "6 proyek portofolio bertahap per milestone",
+      desc: "10 proyek portofolio bertahap per milestone",
       icon: FolderKanban,
       featured: false,
       badge: "",
@@ -141,7 +141,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
     {
       href: "/resources",
       label: "Pustaka Referensi",
-      desc: "25 dokumentasi resmi & lisensi sumber",
+      desc: "33 dokumentasi resmi & lisensi sumber",
       icon: BookOpen,
       featured: false,
       badge: "",

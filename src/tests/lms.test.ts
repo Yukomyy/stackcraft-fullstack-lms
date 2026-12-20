@@ -56,16 +56,16 @@ test.after(() => {
   fs.rmSync(tempDir, { recursive: true, force: true });
 });
 
-test("1. Database bootstraps and seeds verified non-empty curriculum", () => {
+test("1. Database bootstraps and seeds verified complete fullstack curriculum (17 courses, 70 lessons)", () => {
   ensureSeeded();
   const stats = getPlatformStats();
   assert.equal(stats.categories, 13);
   assert.equal(stats.paths, 4);
-  assert.ok(stats.courses >= 14);
-  assert.ok(stats.lessons >= 50);
-  assert.ok(stats.sources >= 25);
-  assert.ok(stats.quizzes >= 8);
-  assert.ok(stats.projects >= 6);
+  assert.ok(stats.courses >= 17, `Expected >= 17 courses, got ${stats.courses}`);
+  assert.ok(stats.lessons >= 70, `Expected >= 70 lessons, got ${stats.lessons}`);
+  assert.ok(stats.sources >= 33, `Expected >= 33 sources, got ${stats.sources}`);
+  assert.ok(stats.quizzes >= 14, `Expected >= 14 quizzes, got ${stats.quizzes}`);
+  assert.ok(stats.projects >= 10, `Expected >= 10 projects, got ${stats.projects}`);
 });
 
 test("2. Security utilities: salted scrypt hashing, URL sanitization, rate limiter", () => {
@@ -329,23 +329,27 @@ test("8. YouTube URL parser & verified YouTube metadata across seeded courses an
   assert.ok(ws.lesson.workbench && ws.lesson.workbench.mode === "web");
 });
 
-test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube videos across all 50 lessons", () => {
+test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube videos across all 70 lessons", () => {
   const allCourses = listCourses({ pageSize: 50 }).items;
-  assert.ok(allCourses.length >= 14);
+  assert.ok(allCourses.length >= 17);
   for (const c of allCourses) {
     assert.ok(c.audit2026, `Missing audit2026 on ${c.slug}`);
     assert.ok(c.audit2026.badgeLabel.length > 5);
     assert.ok(c.audit2026.targetVersion.length > 3);
   }
 
-  // Every seeded published lesson must carry a verified 2025 or 2026 YouTube video
+  // Every seeded published lesson (all 70) must carry a verified 2025/2026 YouTube video + runnable workbench
   const db = getDb();
   const lessonRows = db
     .prepare(
-      "SELECT slug, youtube_url, youtube_duration FROM lessons WHERE status = 'published' AND slug NOT LIKE 'lesson-uji-%'"
+      `SELECT c.slug as cslug, l.slug, l.youtube_url, l.youtube_duration
+       FROM lessons l
+       JOIN modules m ON m.id = l.module_id
+       JOIN courses c ON c.id = m.course_id
+       WHERE l.status = 'published' AND l.slug NOT LIKE 'lesson-uji-%'`
     )
-    .all() as Array<{ slug: string; youtube_url: string; youtube_duration: string }>;
-  assert.ok(lessonRows.length >= 50);
+    .all() as Array<{ cslug: string; slug: string; youtube_url: string; youtube_duration: string }>;
+  assert.ok(lessonRows.length >= 70, `Expected >= 70 lessons, got ${lessonRows.length}`);
   for (const row of lessonRows) {
     assert.ok(
       row.youtube_url.startsWith("https://www.youtube.com/watch?v="),
@@ -355,6 +359,9 @@ test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube video
       row.youtube_duration.includes("Rilis 2025") || row.youtube_duration.includes("Rilis 2026"),
       `Expected 2025/2026 release tag on ${row.slug}, got: ${row.youtube_duration}`
     );
+    const ws = getLessonWorkspaceData(row.cslug, row.slug, null);
+    assert.ok(ws?.lesson.intuition && ws.lesson.intuition.length > 40, `Missing intuition on ${row.slug}`);
+    assert.ok(ws?.lesson.workbench, `Missing live workbench on ${row.slug}`);
   }
 
   const reactWs = getLessonWorkspaceData(
@@ -365,20 +372,19 @@ test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube video
   assert.ok(reactWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/dCLhUialKPQ"));
   assert.equal(reactWs?.course.audit2026?.status, "fresh_2025_2026");
 
-  const laravelWs = getLessonWorkspaceData(
-    "backend-php8-laravel-fullstack",
-    "laravel-mvc-form-request-resources",
+  const realtimeWs = getLessonWorkspaceData(
+    "backend-realtime-storage-oauth-graphql",
+    "websockets-sse-realtime-architecture",
     null
   );
-  assert.ok(laravelWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/bvTbiPm1Wws"));
+  assert.ok(realtimeWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/pbOXOY78dNA"));
 
-  const expressWs = getLessonWorkspaceData(
-    "backend-nodejs-express-rest-api",
-    "rest-api-middleware-error-handling",
+  const awsWs = getLessonWorkspaceData(
+    "cloud-aws-terraform-ansible-monitoring",
+    "aws-iam-vpc-ec2-fundamentals",
     null
   );
-  assert.ok(expressWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/fBzm9zja2Y8"));
-  assert.equal(expressWs?.course.audit2026?.status, "concept_valid_with_updates");
+  assert.ok(awsWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/KmsfUenqK4w"));
 });
 
 test("10. Full Course Ultimate segments follow roadmap.sh PDF & include verified user playlists + Excel", () => {
