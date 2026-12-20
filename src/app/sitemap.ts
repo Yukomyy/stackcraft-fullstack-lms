@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/courses",
     "/full-courses",
+    "/tips-tricks",
     "/playground",
     "/learning-paths",
     "/categories",

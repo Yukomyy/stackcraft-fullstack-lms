@@ -14,6 +14,9 @@
 - **Full Course Ultimate (`/full-courses` — Highlighted in `Alat & Roadmap`):**
   - Clean segmented directory of complete YouTube full video courses & personal saved YouTube playlists structured directly after the `roadmap.sh` Full Stack Roadmap PDF (Overview Mega Courses, HTML/CSS/JS, npm/Git/GitHub, Tailwind/React/TS/Next.js, Node.js/PostgreSQL/REST API/JWT/Redis + PHP/Laravel, Linux/Docker/AWS EC2·VPC·S3·Route53·SES, Monit/Prometheus/GitHub Actions/Ansible/Terraform, plus Excel, Data Analytics, Statistics & Career playlists).
   - Supports instant search, segment filters, "Hanya dari Playlist Kamu" toggle, inline video player drawer, completion checkboxes, and custom playlist additions saved in browser storage.
+- **Tips, Trik & Fun Facts (`/tips-tricks` — 50/50 Personal Vault):**
+  - Complete searchable & filterable archive of all 50 curated personal reference screenshots (Coding & Engineering, Dev Tools & Websites, AI & Productivity, UI/UX & Design, Excel & Data, Karir & Magang, plus Bonus Galeri).
+  - Features copyable formulas/snippets/checklists, Random Spotlight shuffle button, local favorites, and a full-resolution keyboard-navigable lightbox viewer for every original screenshot.
 - **DataCraft-Style Live Interactive Coding Workbench (Inside Every Lesson + `/playground`):**
   - Powered by **CodeMirror 6** (`Ctrl+Enter` to run) with 4 modes: **HTML/CSS/JS Live Browser Preview** (Desktop/Mobile toggle), **JavaScript Live Sandbox Console**, **SQL Relational Sandbox** (in-memory SQLite with DataCraft-style Result Table & Schema Explorer), and **Backend Pattern & Solution Review Lab**.
 - **Student Dashboard (`/dashboard`)**:

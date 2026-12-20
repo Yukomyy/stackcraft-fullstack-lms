@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Home,
   LayoutDashboard,
+  Lightbulb,
   Menu,
   Moon,
   PlaySquare,
@@ -95,6 +96,15 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "Kumpulan playlist pribadi & full video course per segmen roadmap",
       icon: PlaySquare,
       featured: true,
+      badge: "Ultimate",
+    },
+    {
+      href: "/tips-tricks",
+      label: "Tips, Trik & Fun Facts",
+      desc: "Arsip lengkap 50 referensi pribadi: cheat sheet, gotcha, tools & karir",
+      icon: Lightbulb,
+      featured: true,
+      badge: "50 Vault",
     },
     {
       href: "/learning-paths",
@@ -102,6 +112,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "4 jalur Fullstack terstruktur (1–4 jam/hari)",
       icon: Compass,
       featured: false,
+      badge: "",
     },
     {
       href: "/dashboard",
@@ -109,6 +120,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "Catatan pribadi, bookmark, dan target harian",
       icon: LayoutDashboard,
       featured: false,
+      badge: "",
     },
     {
       href: "/practice",
@@ -116,6 +128,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "Evaluasi konsep dan tantangan kode",
       icon: Swords,
       featured: false,
+      badge: "",
     },
     {
       href: "/projects",
@@ -123,6 +136,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "6 proyek portofolio bertahap per milestone",
       icon: FolderKanban,
       featured: false,
+      badge: "",
     },
     {
       href: "/resources",
@@ -130,6 +144,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "25 dokumentasi resmi & lisensi sumber",
       icon: BookOpen,
       featured: false,
+      badge: "",
     },
     {
       href: "/admin",
@@ -137,6 +152,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
       desc: "Tambah kursus, lesson, link YouTube, impor JSON/CSV",
       icon: Settings2,
       featured: false,
+      badge: "",
     },
   ];
 
@@ -252,13 +268,20 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
                     >
                       <item.icon
                         className="mt-0.5 h-5 w-5 shrink-0"
-                        style={{ color: isFeatured ? "#dc2626" : "var(--accent-primary)" }}
+                        style={{
+                          color:
+                            item.href === "/full-courses"
+                              ? "#dc2626"
+                              : item.href === "/tips-tricks"
+                              ? "var(--status-warning)"
+                              : "var(--accent-primary)",
+                        }}
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 text-sm font-bold" style={{ color: "var(--fg-primary)" }}>
                           <span>{item.label}</span>
-                          {isFeatured && (
+                          {item.badge && (
                             <span
                               className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase"
                               style={{
@@ -266,7 +289,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
                                 color: "var(--accent-primary-fg)",
                               }}
                             >
-                              Ultimate
+                              {item.badge}
                             </span>
                           )}
                         </div>

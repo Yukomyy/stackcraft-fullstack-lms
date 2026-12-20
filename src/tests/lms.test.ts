@@ -43,6 +43,7 @@ import {
 import { importCoursesCsv, importStructuredJson } from "../lib/content-importer";
 import { parseYouTubeUrl } from "../lib/youtube";
 import { ULTIMATE_SEGMENTS } from "../db/ultimate-courses";
+import { TIPS_VAULT_ITEMS } from "../db/tips-vault";
 import {
   checkRateLimit,
   hashPassword,
@@ -421,5 +422,22 @@ test("10. Full Course Ultimate segments follow roadmap.sh PDF & include verified
       item.url.startsWith("https://www.youtube.com/"),
       `Invalid YouTube URL in ultimate catalog: ${item.id}`
     );
+  }
+});
+
+test("11. Tips, Trik & Fun Facts vault covers 100% (50/50) of personal reference files on disk", () => {
+  assert.equal(TIPS_VAULT_ITEMS.length, 50);
+  const seenNumbers = new Set<number>();
+  const publicDir = path.join(process.cwd(), "public");
+  for (const item of TIPS_VAULT_ITEMS) {
+    assert.ok(item.title.length > 5, `Short title on ${item.id}`);
+    assert.ok(item.explanation.length > 30, `Short explanation on ${item.id}`);
+    assert.ok(!seenNumbers.has(item.refNumber), `Duplicate refNumber ${item.refNumber}`);
+    seenNumbers.add(item.refNumber);
+    const fullImgPath = path.join(publicDir, item.imagePath.replace(/^\//, ""));
+    assert.ok(fs.existsSync(fullImgPath), `Missing image asset on disk: ${fullImgPath}`);
+  }
+  for (let n = 1; n <= 50; n++) {
+    assert.ok(seenNumbers.has(n), `Missing reference number #${n}`);
   }
 });
