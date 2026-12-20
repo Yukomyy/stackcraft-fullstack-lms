@@ -42,6 +42,7 @@ import {
 } from "../lib/lms-service";
 import { importCoursesCsv, importStructuredJson } from "../lib/content-importer";
 import { parseYouTubeUrl } from "../lib/youtube";
+import { ULTIMATE_SEGMENTS } from "../db/ultimate-courses";
 import {
   checkRateLimit,
   hashPassword,
@@ -377,4 +378,48 @@ test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube video
   );
   assert.ok(expressWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/fBzm9zja2Y8"));
   assert.equal(expressWs?.course.audit2026?.status, "concept_valid_with_updates");
+});
+
+test("10. Full Course Ultimate segments follow roadmap.sh PDF & include verified user playlists + Excel", () => {
+  assert.equal(ULTIMATE_SEGMENTS.length, 8);
+  const allNodes = ULTIMATE_SEGMENTS.flatMap((s) => s.pdfNodes);
+  for (const requiredNode of [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "npm",
+    "Git",
+    "GitHub",
+    "Tailwind CSS",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "RESTful APIs",
+    "JWT Auth",
+    "Redis",
+    "Linux Basics",
+    "EC2",
+    "VPC",
+    "S3",
+    "Route53",
+    "SES",
+    "Monit",
+    "GitHub Actions",
+    "Ansible",
+    "Terraform",
+    "Excel",
+  ]) {
+    assert.ok(allNodes.includes(requiredNode), `Missing roadmap PDF node: ${requiredNode}`);
+  }
+
+  const allItems = ULTIMATE_SEGMENTS.flatMap((s) => s.items);
+  assert.ok(allItems.length >= 30);
+  const fromUser = allItems.filter((i) => i.fromUserPlaylist);
+  assert.ok(fromUser.length >= 12);
+  for (const item of allItems) {
+    assert.ok(
+      item.url.startsWith("https://www.youtube.com/"),
+      `Invalid YouTube URL in ultimate catalog: ${item.id}`
+    );
+  }
 });

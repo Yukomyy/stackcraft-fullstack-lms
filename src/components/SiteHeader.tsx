@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Menu,
   Moon,
+  PlaySquare,
   Settings2,
   Sun,
   Swords,
@@ -89,40 +90,53 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
 
   const toolLinks = [
     {
+      href: "/full-courses",
+      label: "Full Course Ultimate",
+      desc: "Kumpulan playlist pribadi & full video course per segmen roadmap",
+      icon: PlaySquare,
+      featured: true,
+    },
+    {
       href: "/learning-paths",
       label: "Roadmap Belajar",
       desc: "4 jalur Fullstack terstruktur (1–4 jam/hari)",
       icon: Compass,
+      featured: false,
     },
     {
       href: "/dashboard",
       label: "Dashboard Progress",
       desc: "Catatan pribadi, bookmark, dan target harian",
       icon: LayoutDashboard,
+      featured: false,
     },
     {
       href: "/practice",
       label: "Latihan & Kuis",
       desc: "Evaluasi konsep dan tantangan kode",
       icon: Swords,
+      featured: false,
     },
     {
       href: "/projects",
       label: "Project Lab",
       desc: "6 proyek portofolio bertahap per milestone",
       icon: FolderKanban,
+      featured: false,
     },
     {
       href: "/resources",
       label: "Pustaka Referensi",
       desc: "25 dokumentasi resmi & lisensi sumber",
       icon: BookOpen,
+      featured: false,
     },
     {
       href: "/admin",
       label: "Kelola Materi & Video",
       desc: "Tambah kursus, lesson, link YouTube, impor JSON/CSV",
       icon: Settings2,
+      featured: false,
     },
   ];
 
@@ -213,24 +227,48 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
               >
                 {toolLinks.map((item) => {
                   const active = pathname.startsWith(item.href);
+                  const isFeatured = Boolean(item.featured);
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setToolsOpen(false)}
-                      className="flex items-start gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-elevated)]"
+                      className={`flex items-start gap-3 rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[var(--bg-elevated)] ${
+                        isFeatured ? "mb-1.5 border" : ""
+                      }`}
                       style={
-                        active ? { backgroundColor: "var(--accent-primary-soft)" } : undefined
+                        active
+                          ? {
+                              backgroundColor: "var(--accent-primary-soft)",
+                              borderColor: "color-mix(in srgb, var(--accent-primary) 35%, transparent)",
+                            }
+                          : isFeatured
+                          ? {
+                              backgroundColor: "var(--accent-primary-soft)",
+                              borderColor: "color-mix(in srgb, var(--accent-primary) 28%, transparent)",
+                            }
+                          : undefined
                       }
                     >
                       <item.icon
                         className="mt-0.5 h-5 w-5 shrink-0"
-                        style={{ color: "var(--accent-primary)" }}
+                        style={{ color: isFeatured ? "#dc2626" : "var(--accent-primary)" }}
                         aria-hidden="true"
                       />
-                      <div>
-                        <div className="text-sm font-semibold" style={{ color: "var(--fg-primary)" }}>
-                          {item.label}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 text-sm font-bold" style={{ color: "var(--fg-primary)" }}>
+                          <span>{item.label}</span>
+                          {isFeatured && (
+                            <span
+                              className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase"
+                              style={{
+                                backgroundColor: "var(--accent-primary)",
+                                color: "var(--accent-primary-fg)",
+                              }}
+                            >
+                              Ultimate
+                            </span>
+                          )}
                         </div>
                         <div className="text-xs leading-snug" style={{ color: "var(--fg-muted)" }}>
                           {item.desc}
