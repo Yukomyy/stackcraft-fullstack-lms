@@ -1,0 +1,85 @@
+# StackCraft Personal Studio — YouTube-First Fullstack Learning & Live Code Workbench
+
+**StackCraft** is a personal, zero-login Fullstack Web Development studio modeled after the calm daylight craft and interactive coding workflow of **DataCraft**. Designed for **1–4 hours/day** self-study: every course and lesson pairs **verified real YouTube tutorials** (Web Programming UNPAS / Sandhika Galih, Programmer Zaman Now, Nauval, freeCodeCamp.org) with plain-Indonesian intuition, mini-glossaries, and an embedded **CodeMirror 6 Live Coding Workbench** (HTML/CSS/JS live preview, sandboxed JS console runner, and isolated in-memory SQL Sandbox).
+
+---
+
+## Key Capabilities
+
+- **Zero-Login Personal Studio Mode:** Open directly and learn — progress tracking, bookmarks, personal notes, quiz scores, project milestones, custom YouTube links, and CMS authoring save straight to your local SQLite database (`data/stackcraft.db`) without login friction. *(Multi-user auth can be re-enabled anytime via `REQUIRE_LOGIN=true`.)*
+- **YouTube-First Curriculum & 2026 Relevance Audit (`/courses`, `/courses/[slug]`, `/learn/[courseSlug]/[lessonSlug]`):**
+  - Every course links to curated real YouTube playlists + secondary creator playlists (WPU / Sandhika Galih, Programmer Zaman Now, Kenapa Coding, JavaScript Mastery, freeCodeCamp.org, Traversy Media).
+  - Upgraded fast-moving tracks with **verified 2025–2026 tutorials** (React 19, TypeScript in React 2026, Tailwind CSS v4 2026, Express 2025–2026, Laravel 12 Bahasa Indonesia 2025, CSS Subgrid & Container Queries 2026).
+  - Every course & lesson displays a **2026 Relevance Audit Badge** (`Evergreen 2026`, `Terkini 2025–2026`, or `Ada Update 2026`) and a **"Catatan Update 2026 (Perbedaan dari Video)"** card with 1-click switching to the latest 2025–2026 tutorial or custom YouTube URL saved straight to SQLite.
+- **DataCraft-Style Live Interactive Coding Workbench (Inside Every Lesson + `/playground`):**
+  - Powered by **CodeMirror 6** (`Ctrl+Enter` to run) with 4 modes: **HTML/CSS/JS Live Browser Preview** (Desktop/Mobile toggle), **JavaScript Live Sandbox Console**, **SQL Relational Sandbox** (in-memory SQLite with DataCraft-style Result Table & Schema Explorer), and **Backend Pattern & Solution Review Lab**.
+- **Student Dashboard (`/dashboard`)**:
+  - Continue Learning shortcut, enrolled courses with live completion %, active learning path & daily study goal configurator (60/90/120/240 min/day), personal learning goals checklist, saved bookmarks, personal notes manager, and recent reading history.
+- **Distraction-Free Learning Player (`/learn/[courseSlug]/[lessonSlug]`)**:
+  - Collapsible syllabus sidebar + **Focus Mode**, structured 12-section instructional reader (`72ch` optimal measure), copyable monospace code blocks, honest content-origin disclosure badges, Prev/Next lesson navigation, persistent completion tracking, per-lesson personal notes, and bookmarking.
+- **Practice & Assessment Hub (`/practice`)**:
+  - Interactive MCQ and short-answer quizzes with deterministic server-side grading, pass/fail thresholds, detailed per-question explanations, and attempt history.
+  - Safe coding exercises in **Code Review & Rubric Self-Assessment** mode with model solution comparison (no unsafe arbitrary code execution on the app server).
+- **Project-Based Learning Lab (`/projects`)**:
+  - 6 fullstack portfolio project specifications with requirements, technical architecture, database design guidance, interactive milestone checklists, testing/deployment/portfolio guides, and sanitized GitHub/demo URL submissions.
+- **Admin & Instructor CMS (`/admin`)**:
+  - Role-protected (`admin` / `instructor`) App Shell for managing Courses, Categories, Modules, Lessons, Quizzes, Source Attribution Registry, Draft/Review/Published/Archived workflows, User RBAC management (`admin` only), and transactional **JSON / CSV bulk content import**.
+
+---
+
+## Verified Seeded Curriculum (Zero Fake Counts)
+
+Every number displayed in the platform comes directly from SQLite (`data/stackcraft.db`):
+- **13 Curriculum Tracks** (Track 01 Computer Science Fundamentals → Track 13 Project-Based Learning)
+- **4 Career Learning Paths** (*Fullstack TypeScript & Next.js*, *Backend PHP 8 & Laravel Fullstack*, *Frontend Modern & UI/UX Engineer*, *Fullstack + Data & AI Applications*)
+- **14 Complete Published Courses** · **28 Modules** · **50 Full 12-Section Lessons**
+- **25 Verified External Source References** (MDN, web.dev, React Docs, Next.js Docs, TypeScript Handbook, Tailwind CSS, Node.js, Express, PHP Manual, Laravel Docs, PostgreSQL, SQLite, Pro Git, GitHub Docs, OWASP, Playwright, Docker, NGINX, Python, FastAPI, freeCodeCamp, The Odin Project, JavaScript.info, Vue.js, roadmap.sh)
+- **8 Quizzes & Coding Exercises** · **6 Structured Portfolio Projects**
+
+---
+
+## Technology Stack
+
+- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript 5.7 (strict)
+- **Design System:** Generated via **UI UX Pro Max** (*Minimalism & Swiss Style*, `IBM Plex Sans` + `JetBrains Mono`, semantic light/dark tokens in `design-system/stackcraft/`) + Tailwind CSS v4 + Lucide React
+- **Database:** Relational SQLite (`node:sqlite` native in Node 22.13+ / verified on Node `v26.13.1`) with 25 normalized tables, `PRAGMA foreign_keys = ON`, WAL mode, and parameterized SQL queries
+- **Security:** Salted `scrypt` password hashing + `timingSafeEqual`, DB-backed `HttpOnly` sessions, password reset with full session revocation, RBAC (`student`/`instructor`/`admin`), IDOR ownership guards, URL sanitization, Same-Origin CSRF checks, rate limiting, and HTTP security headers
+
+---
+
+## Quick Start (Local Development)
+
+```bash
+cd "C:\Tugas Kuliah\fullstack-learning-platform"
+npm.cmd install
+npm.cmd run db:seed
+npm.cmd run dev
+```
+
+Visit **`http://localhost:3005`**.
+
+### Seeded Demo Accounts (Local Testing)
+- **Student:** `student@stackcraft.local` / `Student123!`
+- **Instructor:** `instructor@stackcraft.local` / `Instructor123!`
+- **Admin:** `admin@stackcraft.local` / `Admin123!`
+
+---
+
+## Verification Commands
+
+```bash
+npm.cmd run typecheck   # Strict TypeScript check (tsc --noEmit)
+npm.cmd test            # Automated DB, Auth, Security, Progress, Quiz, Project & CMS tests
+npm.cmd run build       # Production Next.js build
+npm.cmd run start       # Serve production build on http://localhost:3005
+```
+
+---
+
+## Documentation Index
+
+- **Research & Licensing:** [website-analysis.md](docs/research/website-analysis.md), [reference-page-inventory.csv](docs/research/reference-page-inventory.csv), [curriculum-research.md](docs/research/curriculum-research.md), [source-registry.md](docs/research/source-registry.md), [content-rights-and-attribution.md](docs/research/content-rights-and-attribution.md)
+- **Product & Curriculum:** [product-requirements.md](docs/product/product-requirements.md), [information-architecture.md](docs/product/information-architecture.md), [master-curriculum.md](docs/curriculum/master-curriculum.md)
+- **Architecture & Security:** [technology-stack.md](docs/architecture/technology-stack.md), [database-design.md](docs/architecture/database-design.md), [api-design.md](docs/architecture/api-design.md), [security.md](docs/architecture/security.md)
+- **Design System:** [design-system.md](docs/design/design-system.md) + `design-system/stackcraft/MASTER.md`, `tokens.css`, `tokens.json`
+- **Setup, QA & Roadmap:** [setup-guide.md](docs/implementation/setup-guide.md), [testing-guide.md](docs/implementation/testing-guide.md), [roadmap.md](docs/project/roadmap.md), [known-limitations.md](docs/project/known-limitations.md), [progress-report.md](docs/project/progress-report.md)

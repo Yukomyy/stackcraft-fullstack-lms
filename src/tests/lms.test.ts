@@ -1,0 +1,362 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "stackcraft-test-"));
+const tempDbPath = path.join(tempDir, "test.db");
+process.env.DATABASE_PATH = tempDbPath;
+
+import { closeDb, ensureSeeded, getDb } from "../db/client";
+import {
+  authenticateUser,
+  canManageContent,
+  completePasswordReset,
+  createSessionForUser,
+  getUserBySessionToken,
+  registerStudent,
+  requestPasswordReset,
+} from "../lib/auth";
+import {
+  createCourseAdmin,
+  createLessonAdmin,
+  createModuleAdmin,
+  deleteCourseAdmin,
+  deleteLessonNote,
+  enrollUserInCourse,
+  getAdminOverview,
+  getCourseBySlug,
+  getLessonWorkspaceData,
+  getPlatformStats,
+  getStudentDashboard,
+  listCourses,
+  listProjects,
+  listQuizzes,
+  setLessonCompleted,
+  submitQuizAttempt,
+  toggleBookmark,
+  updateCourseAdmin,
+  upsertLessonNote,
+  upsertProjectSubmission,
+} from "../lib/lms-service";
+import { importCoursesCsv, importStructuredJson } from "../lib/content-importer";
+import { parseYouTubeUrl } from "../lib/youtube";
+import {
+  checkRateLimit,
+  hashPassword,
+  sanitizeUrl,
+  verifyPassword,
+} from "../lib/security";
+
+test.after(() => {
+  closeDb();
+  fs.rmSync(tempDir, { recursive: true, force: true });
+});
+
+test("1. Database bootstraps and seeds verified non-empty curriculum", () => {
+  ensureSeeded();
+  const stats = getPlatformStats();
+  assert.equal(stats.categories, 13);
+  assert.equal(stats.paths, 4);
+  assert.ok(stats.courses >= 14);
+  assert.ok(stats.lessons >= 50);
+  assert.ok(stats.sources >= 25);
+  assert.ok(stats.quizzes >= 8);
+  assert.ok(stats.projects >= 6);
+});
+
+test("2. Security utilities: salted scrypt hashing, URL sanitization, rate limiter", () => {
+  const h1 = hashPassword("StrongPass123!");
+  const h2 = hashPassword("StrongPass123!");
+  assert.notEqual(h1, h2);
+  assert.equal(verifyPassword("StrongPass123!", h1), true);
+  assert.equal(verifyPassword("WrongPass!", h1), false);
+
+  assert.equal(sanitizeUrl("https://github.com/user/repo"), "https://github.com/user/repo");
+  assert.equal(sanitizeUrl("javascript:alert(1)"), "");
+  assert.equal(sanitizeUrl("data:text/html,<script>alert(1)</script>"), "");
+  assert.equal(sanitizeUrl("/courses/html"), "/courses/html");
+
+  const key = `test-rl-${Date.now()}`;
+  assert.equal(checkRateLimit(key, 2, 10_000).allowed, true);
+  assert.equal(checkRateLimit(key, 2, 10_000).allowed, true);
+  assert.equal(checkRateLimit(key, 2, 10_000).allowed, false);
+});
+
+test("3. Authentication, DB sessions, RBAC, and password reset revoke old sessions", () => {
+  const reg = registerStudent({
+    name: "Test Learner",
+    email: "learner.test@example.com",
+    password: "MyPassword123!",
+    dailyGoalMinutes: 120,
+  });
+  assert.ok(reg.user);
+  assert.equal(reg.user.role, "student");
+  assert.equal(canManageContent(reg.user), false);
+
+  // Duplicate email rejected
+  const dup = registerStudent({
+    name: "Dup User",
+    email: "learner.test@example.com",
+    password: "MyPassword123!",
+  });
+  assert.ok(dup.error);
+
+  // Login & session
+  const authOk = authenticateUser("learner.test@example.com", "MyPassword123!");
+  assert.ok(authOk.user);
+  const authBad = authenticateUser("learner.test@example.com", "WrongPassword!");
+  assert.ok(authBad.error);
+
+  const session = createSessionForUser(authOk.user.id);
+  const resolved = getUserBySessionToken(session.rawToken);
+  assert.equal(resolved?.email, "learner.test@example.com");
+
+  // Password reset revokes prior session
+  const resetReq = requestPasswordReset("learner.test@example.com");
+  assert.equal(resetReq.found, true);
+  assert.ok(resetReq.token);
+  const done = completePasswordReset(resetReq.token!, "NewPassword456!");
+  assert.equal(done.ok, true);
+
+  assert.equal(getUserBySessionToken(session.rawToken), null);
+  assert.ok(authenticateUser("learner.test@example.com", "NewPassword456!").user);
+
+  // Admin role check
+  const admin = authenticateUser("admin@stackcraft.local", "Admin123!").user;
+  assert.ok(admin);
+  assert.equal(canManageContent(admin), true);
+});
+
+test("4. Catalog search, category, tech, difficulty, duration, sort & pagination", () => {
+  const all = listCourses({ pageSize: 5, page: 1 });
+  assert.equal(all.items.length, 5);
+  assert.ok(all.totalPages >= 3);
+
+  const laravel = listCourses({ q: "laravel" });
+  assert.ok(laravel.items.some((c) => c.slug === "backend-php8-laravel-fullstack"));
+
+  const byCat = listCourses({ category: "typescript" });
+  assert.equal(byCat.items.length, 1);
+  assert.equal(byCat.items[0].slug, "typescript-praktis-fullstack");
+
+  const adv = listCourses({ difficulty: "advanced" });
+  assert.ok(adv.items.every((c) => c.difficulty === "advanced"));
+});
+
+test("5. Enrollment, Lesson Progress, Bookmarks, Notes & IDOR protection", () => {
+  const studentA = authenticateUser("learner.test@example.com", "NewPassword456!").user!;
+  const studentB = authenticateUser("student@stackcraft.local", "Student123!").user!;
+
+  const course = getCourseBySlug("typescript-praktis-fullstack", studentA.id);
+  assert.ok(course);
+  const firstLesson = course.modules[0].lessons[0];
+
+  assert.equal(enrollUserInCourse(studentA.id, course.id).ok, true);
+  const prog = setLessonCompleted(studentA.id, firstLesson.id, true);
+  assert.equal(prog.ok, true);
+  assert.equal(prog.completedCount, 1);
+  assert.ok((prog.progressPercent ?? 0) > 0);
+
+  const bm1 = toggleBookmark(studentA.id, firstLesson.id);
+  assert.equal(bm1.bookmarked, true);
+  const bm2 = toggleBookmark(studentA.id, firstLesson.id);
+  assert.equal(bm2.bookmarked, false);
+  toggleBookmark(studentA.id, firstLesson.id);
+
+  const noteRes = upsertLessonNote(studentA.id, firstLesson.id, "Catatan TypeScript strict mode.");
+  assert.equal(noteRes.ok, true);
+
+  const ws = getLessonWorkspaceData(course.slug, firstLesson.slug, studentA.id);
+  assert.ok(ws);
+  assert.equal(ws.lesson.completed, true);
+  assert.equal(ws.isBookmarked, true);
+  assert.equal(ws.noteContent, "Catatan TypeScript strict mode.");
+
+  const dash = getStudentDashboard(studentA.id);
+  assert.ok(dash.notes.length >= 1);
+  const noteId = dash.notes[0].id;
+
+  // IDOR check: Student B cannot delete Student A's note
+  assert.equal(deleteLessonNote(studentB.id, noteId), false);
+  // Owner can delete their own note
+  assert.equal(deleteLessonNote(studentA.id, noteId), true);
+});
+
+test("6. Practice quizzes deterministic grading & Project Lab safe submission", () => {
+  const student = authenticateUser("learner.test@example.com", "NewPassword456!").user!;
+  const quizzes = listQuizzes(student.id);
+  const httpQuiz = quizzes.find((q) => q.slug === "kuis-fundamental-http-dns-bigo");
+  assert.ok(httpQuiz && httpQuiz.questions && httpQuiz.questions.length === 3);
+
+  const q1 = httpQuiz.questions[0];
+  const q2 = httpQuiz.questions[1];
+  const q3 = httpQuiz.questions[2];
+  const ans1 = q1.answers.find((a) => a.answerText.includes("403 Forbidden"))!;
+  const ans2 = q2.answers.find((a) => a.answerText.includes("GPU Composite"))!;
+
+  const graded = submitQuizAttempt(student.id, httpQuiz.id, {
+    answers: {
+      [String(q1.id)]: ans1.id,
+      [String(q2.id)]: ans2.id,
+      [String(q3.id)]: "set",
+    },
+  });
+  assert.ok(!("error" in graded));
+  assert.equal(graded.score, 100);
+  assert.equal(graded.passed, true);
+
+  const projects = listProjects(student.id);
+  const proj = projects[0];
+  // Reject javascript: XSS repoUrl
+  const badSub = upsertProjectSubmission(student.id, proj.id, {
+    repoUrl: "javascript:alert(1)",
+  });
+  assert.equal(badSub.ok, false);
+
+  const goodSub = upsertProjectSubmission(student.id, proj.id, {
+    repoUrl: "https://github.com/learner/portfolio-demo",
+    completedMilestones: ["m1", "m2"],
+    reflectionNotes: "Selesai milestone 1 & 2.",
+    submitFinal: true,
+  });
+  assert.equal(goodSub.ok, true);
+});
+
+test("7. Admin CMS workflow (draft -> published -> delete) & JSON/CSV Importer", () => {
+  const admin = authenticateUser("admin@stackcraft.local", "Admin123!").user!;
+  const db = getDb();
+  const cat = db.prepare("SELECT id FROM categories LIMIT 1").get() as { id: number };
+
+  const created = createCourseAdmin(admin.id, {
+    categoryId: cat.id,
+    title: "Kursus Uji CMS Draft",
+    summary: "Ringkasan uji",
+    description: "Deskripsi uji",
+    difficulty: "beginner",
+    status: "draft",
+  });
+  assert.ok(created.id && created.slug);
+
+  // Draft course must NOT appear in public catalog
+  assert.equal(getCourseBySlug(created.slug!, null, false), null);
+
+  // Publish course -> now visible publicly
+  assert.equal(updateCourseAdmin(created.id!, { status: "published" }).ok, true);
+  assert.ok(getCourseBySlug(created.slug!, null, false));
+
+  // Add module & lesson
+  const mod = createModuleAdmin({ courseId: created.id!, title: "Modul Uji 1" });
+  assert.ok(mod.id);
+  const les = createLessonAdmin({
+    moduleId: mod.id!,
+    title: "Lesson Uji 1",
+    summary: "Ringkasan lesson",
+    status: "published",
+    content: { learningObjective: "Tujuan uji", mainExplanation: "Isi uji" },
+  });
+  assert.ok(les.id);
+
+  assert.equal(deleteCourseAdmin(created.id!), true);
+
+  // JSON Import test
+  const jsonReport = importStructuredJson(
+    admin.id,
+    JSON.stringify({
+      courses: [
+        {
+          title: "Imported JSON Course",
+          categorySlug: "frontend-development",
+          difficulty: "intermediate",
+          summary: "Imported via test",
+          status: "draft",
+          modules: [
+            {
+              title: "Mod 1",
+              lessons: [{ title: "Lesson A", summary: "Desc A" }],
+            },
+          ],
+        },
+      ],
+    })
+  );
+  assert.equal(jsonReport.coursesInserted, 1);
+  assert.equal(jsonReport.modulesInserted, 1);
+  assert.equal(jsonReport.lessonsInserted, 1);
+  assert.equal(jsonReport.errors.length, 0);
+
+  // CSV Import test (1 valid row + 1 invalid row reported)
+  const csvReport = importCoursesCsv(
+    admin.id,
+    [
+      "title,category_slug,difficulty,estimated_minutes,summary,stack,status",
+      "Imported CSV Course,backend-development,beginner,50,Ringkasan CSV,Node|SQL,draft",
+      "Invalid Row,unknown-track,beginner,30,Bad track,SQL,draft",
+    ].join("\n")
+  );
+  assert.equal(csvReport.coursesInserted, 1);
+  assert.equal(csvReport.errors.length, 1);
+
+  // Regression guard: ensure getAdminOverview returns plain RSC-serializable object (not null-prototype SQLite row)
+  const overview = getAdminOverview();
+  assert.equal(Object.getPrototypeOf(overview.courseCounts), Object.prototype);
+  assert.ok(overview.courseCounts.total >= 14);
+});
+
+test("8. YouTube URL parser & verified YouTube metadata across seeded courses and lessons", () => {
+  const watch = parseYouTubeUrl("https://www.youtube.com/watch?v=NBZ9Ro6UKV8");
+  assert.equal(watch.videoId, "NBZ9Ro6UKV8");
+  assert.equal(watch.embedUrl, "https://www.youtube-nocookie.com/embed/NBZ9Ro6UKV8?rel=0");
+
+  const shortLink = parseYouTubeUrl("https://youtu.be/VklI5-WvCCc");
+  assert.equal(shortLink.videoId, "VklI5-WvCCc");
+
+  const unsafe = parseYouTubeUrl("https://evil.example/watch?v=NBZ9Ro6UKV8");
+  assert.equal(unsafe.embedUrl, null);
+
+  const ws = getLessonWorkspaceData(
+    "html-semantik-modern-css-tailwind",
+    "utility-first-design-tokens-tailwind",
+    null
+  );
+  assert.ok(ws);
+  assert.equal(ws.canRead, true);
+  assert.ok(ws.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/VklI5-WvCCc"));
+  assert.ok(ws.lesson.intuition.length > 50);
+  assert.ok(ws.lesson.workbench && ws.lesson.workbench.mode === "web");
+});
+
+test("9. 2026 Relevance Audit metadata and upgraded 2025-2026 YouTube videos", () => {
+  const allCourses = listCourses({ pageSize: 50 }).items;
+  assert.ok(allCourses.length >= 14);
+  for (const c of allCourses) {
+    assert.ok(c.audit2026, `Missing audit2026 on ${c.slug}`);
+    assert.ok(c.audit2026.badgeLabel.length > 5);
+    assert.ok(c.audit2026.targetVersion.length > 3);
+  }
+
+  const reactWs = getLessonWorkspaceData(
+    "frontend-react-nextjs-app-router",
+    "custom-hooks-form-interaktif",
+    null
+  );
+  assert.ok(reactWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/dCLhUialKPQ"));
+  assert.equal(reactWs?.course.audit2026?.status, "fresh_2025_2026");
+
+  const laravelWs = getLessonWorkspaceData(
+    "backend-php8-laravel-fullstack",
+    "laravel-mvc-form-request-resources",
+    null
+  );
+  assert.ok(laravelWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/bvTbiPm1Wws"));
+  assert.ok(laravelWs?.course.audit2026?.modernAlternative?.url.includes("bvTbiPm1Wws"));
+
+  const expressWs = getLessonWorkspaceData(
+    "backend-nodejs-express-rest-api",
+    "rest-api-middleware-error-handling",
+    null
+  );
+  assert.ok(expressWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/fBzm9zja2Y8"));
+  assert.equal(expressWs?.course.audit2026?.status, "concept_valid_with_updates");
+});
