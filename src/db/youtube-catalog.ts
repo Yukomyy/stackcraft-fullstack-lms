@@ -28,203 +28,237 @@ export interface LessonEnhancement {
 }
 
 /**
- * 100% verified YouTube playlists observed live on youtube.com (2026-12-20).
+ * 100% verified 2025–2026 YouTube videos & playlists observed live on youtube.com (2026-12-20).
  */
 export const COURSE_YOUTUBE_MAP: Record<string, CourseYouTubeMeta> = {
   "fundamental-ilmu-komputer-web": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_Yi1tE1KKIYpkEgM4cCz8t",
-    playlistTitle: "Tutorial Web & HTTP + Computational Thinking",
-    channel: "Programmer Zaman Now & WPU",
+    playlistUrl: "https://www.youtube.com/watch?v=hGG66fIQsOc",
+    playlistTitle: "How the Internet Works Full Course (2026) + CLI & Data Structures",
+    channel: "Hello World, freeCodeCamp & Future Coding Stars (2025–2026)",
     secondaryPlaylists: [
       {
-        title: "Computational Thinking (WPU)",
-        channel: "Web Programming UNPAS",
-        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIWLDAUJaQ5uLZWS4FoqQlJd",
+        title: "HTTP & Web (Bahasa Indonesia · PZN)",
+        channel: "Programmer Zaman Now",
+        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_Yi1tE1KKIYpkEgM4cCz8t",
       },
       {
-        title: "Belajar Algoritma & Struktur Data",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PLUiZOOoTSsrs",
+        title: "Computational Thinking (Bahasa Indonesia · WPU)",
+        channel: "Web Programming UNPAS",
+        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIWLDAUJaQ5uLZWS4FoqQlJd",
       },
     ],
   },
   "html-semantik-modern-css-tailwind": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PLFIM0718LjIUHFRMzPJ0wGjx9_NlC5d1h",
-    playlistTitle: "HTML Dasar, Flexbox, CSS Grid & Tailwind CSS v4 (2025–2026)",
-    channel: "WPU, JavaScript Mastery & Frontend House",
+    playlistUrl: "https://www.youtube.com/watch?v=lhiYp0xya4A",
+    playlistTitle: "HTML5 (2026), CSS Flexbox/Grid & Tailwind CSS v4 (2025–2026)",
+    channel: "Coder Coder, WPU & JavaScript Mastery (2025–2026)",
     secondaryPlaylists: [
       {
-        title: "HTML Dasar (13 Video)",
-        channel: "Web Programming UNPAS",
-        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIVuONHysfOK0ZtiqUWvrx4F",
-      },
-      {
-        title: "Belajar Flexbox (3 Video)",
-        channel: "Web Programming UNPAS",
-        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIU1lWlM34j6E9fMlrrSGZ1k",
-      },
-      {
-        title: "CSS Grid (8 Video)",
-        channel: "Web Programming UNPAS",
-        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIXmbwX0dEsoRVX-PC16vmuw",
+        title: "CSS Grid Course (2025)",
+        channel: "Coding2GO",
+        url: "https://www.youtube.com/watch?v=JYfiaSKeYhE",
       },
       {
         title: "Subgrid & Container Queries (2026)",
         channel: "Frontend House",
         url: "https://www.youtube.com/watch?v=mms3ctyl-hc",
       },
+      {
+        title: "Tailwind CSS v4 Full Course (2026)",
+        channel: "Coder Coder",
+        url: "https://www.youtube.com/watch?v=9I3JQ1q4IMk",
+      },
+      {
+        title: "Playlist Klasik HTML/CSS Indo (WPU)",
+        channel: "Web Programming UNPAS",
+        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIVuONHysfOK0ZtiqUWvrx4F",
+      },
     ],
   },
   "javascript-modern-dom-async": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PLFIM0718LjIWXagluzROrA-iBY9eeUt4w",
-    playlistTitle: "Dasar Pemrograman JavaScript, DOM & Async",
-    channel: "Web Programming UNPAS & Programmer Zaman Now",
+    playlistUrl: "https://www.youtube.com/watch?v=jzOy07fw2vY",
+    playlistTitle: "JavaScript Modern 2026: Arrays, DOM, Event Loop & Fetch API",
+    channel: "freeCodeCamp, RStudios & Future Coding Stars (2026)",
     secondaryPlaylists: [
       {
-        title: "JavaScript & DOM (14 Video)",
+        title: "JavaScript Basics in 20 Minutes (2026)",
+        channel: "Coding2GO",
+        url: "https://www.youtube.com/watch?v=xKOyDDuQSVY",
+      },
+      {
+        title: "Playlist JS Dasar & DOM Indo (WPU)",
         channel: "Web Programming UNPAS",
         url: "https://www.youtube.com/playlist?list=PLFIM0718LjIWB3YRoQbQh82ZewAGtE2-3",
       },
       {
-        title: "Belajar JavaScript Async (18 Video)",
+        title: "Belajar JavaScript Async Indo (PZN)",
         channel: "Programmer Zaman Now",
         url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH-I4CD6km3BcXqrhWAkY4et",
       },
     ],
   },
   "typescript-praktis-fullstack": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH9jIdygiF4vTIs4Xpo_cHhC",
-    playlistTitle: "Tutorial TypeScript Lengkap (Dasar, OOP, Generic, REST API)",
-    channel: "Programmer Zaman Now",
-  },
-  "frontend-react-nextjs-app-router": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PLFIM0718LjIUu3X2zYNqomEWs3sYd-fV1",
-    playlistTitle: "Belajar React untuk Pemula & Next.js 15 App Router",
-    channel: "WPU, Nauval & Codevolution",
+    playlistUrl: "https://www.youtube.com/watch?v=NNS4a9_nY44",
+    playlistTitle: "TypeScript 2026: Strict Types, Generics & TypeScript in React",
+    channel: "Traversy Media, Future Coding Stars & freeCodeCamp (2026)",
     secondaryPlaylists: [
       {
-        title: "Next.js 15 Tutorial - Beginner to Advanced",
-        channel: "Codevolution",
-        url: "https://www.youtube.com/playlist?list=PLC3y8-rFHvwhIEc4I4YsRz5C7GOBnxSJY",
+        title: "TypeScript Full Course 4.5 Jam (2025)",
+        channel: "Boot.dev / Web Dev Simplified",
+        url: "https://www.youtube.com/watch?v=K01hLNDdqg4",
       },
       {
-        title: "Tutorial ReactJS",
+        title: "Tutorial TypeScript Indo (PZN)",
         channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_VwPz1uy4dMq_BOvZWNuXn",
+        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH9jIdygiF4vTIs4Xpo_cHhC",
+      },
+    ],
+  },
+  "frontend-react-nextjs-app-router": {
+    playlistUrl: "https://www.youtube.com/watch?v=dCLhUialKPQ",
+    playlistTitle: "React 19 (2025) & Next.js 15/16 App Router + Auth (2025–2026)",
+    channel: "JavaScript Mastery, Codevolution & ByteGrad (2025–2026)",
+    secondaryPlaylists: [
+      {
+        title: "Next.js 16 Full Course 4 Jam (2025)",
+        channel: "JavaScript Mastery",
+        url: "https://www.youtube.com/watch?v=I1V9YWqRIeI",
+      },
+      {
+        title: "Next.js 15 Server & Client Components (2025)",
+        channel: "Codevolution",
+        url: "https://www.youtube.com/watch?v=dMCSiA5gzkU",
+      },
+      {
+        title: "React Pemula Bahasa Indonesia (WPU)",
+        channel: "Web Programming UNPAS",
+        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIUu3X2zYNqomEWs3sYd-fV1",
       },
     ],
   },
   "backend-nodejs-express-rest-api": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH9540Fr7MvF9t-vG6pR9vjw",
-    playlistTitle: "Tutorial NodeJS, ExpressJS & RESTful API",
-    channel: "Programmer Zaman Now & WPU",
+    playlistUrl: "https://www.youtube.com/watch?v=fBzm9zja2Y8",
+    playlistTitle: "Express.js 2025–2026, Security Production & Logging PZN (2026)",
+    channel: "GreatStack, Sangam Mukherjee, Alex Rusin & PZN (2025–2026)",
     secondaryPlaylists: [
       {
-        title: "Belajar RESTful API (22 Pelajaran)",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH-g0XS7fraWEZ28M8DiykC4",
+        title: "Node.js Background Jobs with BullMQ (2026)",
+        channel: "Alex Rusin",
+        url: "https://www.youtube.com/watch?v=kxgO32H0jmc",
       },
       {
-        title: "Belajar NodeJS (WPU)",
-        channel: "Web Programming UNPAS",
-        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIW-XBdVOerYgKegBtD6rSfD",
+        title: "Belajar RESTful API Indo (PZN)",
+        channel: "Programmer Zaman Now",
+        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH-g0XS7fraWEZ28M8DiykC4",
       },
     ],
   },
   "backend-php8-laravel-fullstack": {
     playlistUrl: "https://www.youtube.com/watch?v=bvTbiPm1Wws",
-    playlistTitle: "Tutorial Laravel 12 Bahasa Indonesia (2025) & Laravel 11 WPU",
-    channel: "Kenapa Coding, WPU & Programmer Zaman Now",
+    playlistTitle: "Modern PHP 8 & Laravel 12 Fullstack (2025–2026)",
+    channel: "Kenapa Coding, The Codeholic, Code With Dary & Laravel (2025–2026)",
     secondaryPlaylists: [
       {
-        title: "Tutorial Laravel 11 Lengkap (17 Video)",
+        title: "PHP OOP Explained in 26 Minutes (2026)",
+        channel: "TayyabBits",
+        url: "https://www.youtube.com/watch?v=UNjPsyylxfk",
+      },
+      {
+        title: "Tutorial Laravel 11 Lengkap Indo (WPU)",
         channel: "Web Programming UNPAS",
         url: "https://www.youtube.com/playlist?list=PLFIM0718LjIW1Xb7cVj7LdAr32ATDQMdr",
-      },
-      {
-        title: "Learn Laravel from Scratch (Official 2025)",
-        channel: "Laravel & Josh Cirre",
-        url: "https://www.youtube.com/watch?v=MOLZOXqaomM",
-      },
-      {
-        title: "Tutorial PHP Lengkap (Dasar & OOP)",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH9EmZy4zYfW1ATIJ-qMXxGt",
       },
     ],
   },
   "database-engineering-sql-postgresql": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH8KU1ewoHnRb78AyQBCtkxd",
-    playlistTitle: "Tutorial PostgreSQL, Database Design & MySQL",
-    channel: "Programmer Zaman Now & freeCodeCamp",
+    playlistUrl: "https://www.youtube.com/watch?v=oQRmL4ry5qw",
+    playlistTitle: "Database Design, PostgreSQL, Indexing & Redis Caching (2026)",
+    channel: "freeCodeCamp, Sangam Mukherjee, SVAN & PZN (2026)",
     secondaryPlaylists: [
       {
-        title: "Tutorial Database Design",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_luRKP3SaRrI3FUeXvW0f4",
+        title: "PostgreSQL Beginners 1.5 Hours (Des 2026)",
+        channel: "Caleb Curry",
+        url: "https://www.youtube.com/watch?v=l1X9_4NsnyI",
       },
       {
-        title: "Tutorial MySQL",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_P2_2zR6pvDublvpD3fF6W",
+        title: "Redis Full Course 2026 (2 Jam)",
+        channel: "Sangam Mukherjee",
+        url: "https://www.youtube.com/watch?v=hFNnNVawHhk",
+      },
+      {
+        title: "PostgreSQL Indexing & EXPLAIN ANALYZE (2026)",
+        channel: "Build with Drew",
+        url: "https://www.youtube.com/watch?v=L8Z_uJDQeBY",
       },
     ],
   },
   "software-engineering-git-clean-code-testing": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PLFIM0718LjIVknj6sgsSceMqlq242-jNf",
-    playlistTitle: "Git & GitHub (14 Video), Design Patterns & Unit Testing",
-    channel: "Web Programming UNPAS & Programmer Zaman Now",
+    playlistUrl: "https://www.youtube.com/watch?v=mAFoROnOfHs",
+    playlistTitle: "Git & GitHub [2026], SOLID Principles & Playwright E2E (2026)",
+    channel: "freeCodeCamp & Neural Download (2025–2026)",
     secondaryPlaylists: [
       {
-        title: "Software Architecture",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_-3qaCDJyZnU1U7z_kzrsQ",
+        title: "Tutorial Git & GitHub Indo (2026)",
+        channel: "HyELqi",
+        url: "https://www.youtube.com/watch?v=xQRR1OUg8tM",
       },
       {
-        title: "Belajar Design Patterns untuk Pemula",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH_yiziXrQeogYOJzCmD8XLM",
+        title: "Playlist Git & GitHub Indo (WPU)",
+        channel: "Web Programming UNPAS",
+        url: "https://www.youtube.com/playlist?list=PLFIM0718LjIVknj6sgsSceMqlq242-jNf",
       },
     ],
   },
   "devops-linux-docker-nginx-security": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH9P46mnb4yJlQgX_IyQ0uF7",
-    playlistTitle: "Tutorial Docker, Linux, NGINX & Full-Stack Deployment",
-    channel: "Programmer Zaman Now & freeCodeCamp",
+    playlistUrl: "https://www.youtube.com/watch?v=rjjES5IsPdg",
+    playlistTitle: "VPS SSH (2025), Docker DevOps (2026), CI/CD & OWASP Top 10 (2026)",
+    channel: "Kelas Terbuka, freeCodeCamp, Traversy Media & High Level Cyber",
     secondaryPlaylists: [
       {
-        title: "Belajar Docker untuk Pemula (23 Video)",
-        channel: "Programmer Zaman Now",
-        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH-A7jBmdertzbeACuQWvQao",
+        title: "Learn Linux CLI 8-Hour Hands-On (Nov 2026)",
+        channel: "Mischa van den Burg",
+        url: "https://www.youtube.com/watch?v=t8ImptcC0zk",
+      },
+      {
+        title: "GitHub Actions Official for Beginners (2026)",
+        channel: "GitHub",
+        url: "https://www.youtube.com/watch?v=BQrohJ3PT7I",
       },
     ],
   },
   "ui-ux-design-system-figma-handoff": {
-    playlistUrl: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
-    playlistTitle: "UI/UX Design, Wireframing & Figma Website Handoff",
-    channel: "freeCodeCamp & UX Orbit Design",
+    playlistUrl: "https://www.youtube.com/watch?v=AaRQXhEzCqc",
+    playlistTitle: "Belajar Figma 2026 Era AI (Indo) & Auto-Layout Design System",
+    channel: "UX Orbit Design & Codex Community (2025–2026)",
   },
   "data-engineering-analytics-python-sql": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH98kBk72926663HfuFULMk5",
-    playlistTitle: "Tutorial Python Lengkap & Intuitive SQL Analytics",
-    channel: "Programmer Zaman Now & freeCodeCamp",
+    playlistUrl: "https://www.youtube.com/watch?v=R0nctNQh-Kg",
+    playlistTitle: "PostgreSQL Window Functions, Python ETL & Data Analyst (2026)",
+    channel: "Alex The Analyst, Data Network & Boot.dev (2026)",
     secondaryPlaylists: [
       {
-        title: "Data Analysis with Python Course",
-        channel: "freeCodeCamp.org",
-        url: "https://www.youtube.com/playlist?list=PLWKjhJtqVAblvI1i46ScbKV2jH1gdL7VQ",
+        title: "Tutorial Python Dasar Indo (PZN)",
+        channel: "Programmer Zaman Now",
+        url: "https://www.youtube.com/playlist?list=PL-CtdCApEFH98kBk72926663HfuFULMk5",
       },
     ],
   },
   "ai-assisted-development-rag-apps": {
     playlistUrl: "https://www.youtube.com/playlist?list=PL-CtdCApEFH-Jg0I0A59ZHqFPJWoogUQS",
-    playlistTitle: "Code with AI Agent & Production RAG Engineering",
-    channel: "Programmer Zaman Now & freeCodeCamp",
+    playlistTitle: "Code with AI Agent (PZN) & Production RAG + MCP (2025–2026)",
+    channel: "Programmer Zaman Now & freeCodeCamp (2025–2026)",
   },
   "capstone-fullstack-production": {
-    playlistUrl: "https://www.youtube.com/playlist?list=PLFIM0718LjIWaNi4oDdN49FTlznrWU9w2",
-    playlistTitle: "Fullstack Project Walkthroughs (WPU, Next.js & freeCodeCamp)",
-    channel: "WPU, freeCodeCamp & JavaScript Mastery",
+    playlistUrl: "https://www.youtube.com/watch?v=vCIsrOGNhas",
+    playlistTitle: "Next.js 16 Production Fullstack & Deployment Automation (2025–2026)",
+    channel: "PedroTech, JavaScript Mastery & freeCodeCamp (2025–2026)",
+    secondaryPlaylists: [
+      {
+        title: "Build Full Stack AI App Next.js & Supabase",
+        channel: "freeCodeCamp.org",
+        url: "https://www.youtube.com/watch?v=6ChzCaljcaI",
+      },
+    ],
   },
 };
 
@@ -234,10 +268,10 @@ export const COURSE_YOUTUBE_MAP: Record<string, CourseYouTubeMeta> = {
 export const LESSON_ENHANCEMENTS: Record<string, LessonEnhancement> = {
   // TRACK 01 — CS & WEB FUNDAMENTALS
   "siklus-client-server-dns-http": {
-    youtubeUrl: "https://www.youtube.com/watch?v=92Rjzrq4oIg",
-    youtubeTitle: "BELAJAR HTTP (BAHASA INDONESIA)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "1 jam 50 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=DWUHEQCulk8",
+    youtubeTitle: "How The Internet ACTUALLY Works | HTTP, Browser, Server & DNS Explained (2026)",
+    youtubeChannel: "Hello World",
+    youtubeDuration: "22 mnt · Rilis 2026",
     intuition:
       "Bayangkan kamu memesan kopi di kafe. Kamu (Browser / Client) melihat nama menu, lalu kasir (DNS) mencocokkan pesananmu ke nomor dapur barista (IP Address). Pesananmu dikirim lewat catatan tersegel (HTTPS) menggunakan kata kerja jelas (GET minta menu, POST kirim pesanan baru), lalu dapur membalas dengan kode singkat: `200 OK` (kopi siap), `401` (belum bayar/login), `404` (menu habis/tidak ada), atau `500` (mesin kopi rusak).",
     miniGlossary: [
@@ -286,10 +320,10 @@ console.log("4. Path asing:", handleRequest("GET", "/tidak-ada", "guest"));`,
     },
   },
   "arsitektur-browser-rendering-path": {
-    youtubeUrl: "https://www.youtube.com/watch?v=jGyYuQf-GeE",
-    youtubeTitle: "Dasar Pemrograman & Cara Kerja Komputer/Browser",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "18 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=VSMqUF6kNA0",
+    youtubeTitle: "Penjelasan Cara Kerja Browser | DOM, CSSOM, Render Tree & Rendering Pipeline (2026)",
+    youtubeChannel: "Future Coding Stars",
+    youtubeDuration: "6 mnt · Rilis 2026",
     intuition:
       "Browser bekerja seperti tukang bangunan yang membaca denah: pertama ia membangun kerangka tembok dari HTML (**DOM**), lalu membaca daftar cat & ukuran dari CSS (**CSSOM**), menggabungkannya (**Render Tree**), mengukur posisi tiap meja (**Layout**), baru mengecat dinding (**Paint**). Kalau kamu menggeser posisi lewat `top`/`left`, tukang harus ukur ulang satu ruangan; tapi kalau pakai `transform`, ia cuma menggeser stiker di layer GPU—jauh lebih mulus.",
     miniGlossary: [
@@ -336,10 +370,10 @@ console.log("4. Path asing:", handleRequest("GET", "/tidak-ada", "guest"));`,
     },
   },
   "berpikir-komputasional-big-o": {
-    youtubeUrl: "https://www.youtube.com/watch?v=qPfgQK8ZsI4",
-    youtubeTitle: "COMPUTATIONAL THINKING",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "24 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=O9v10jQkm5c",
+    youtubeTitle: "Data Structures & Algorithms Explained for Beginners (2025)",
+    youtubeChannel: "Sajjaad Khader",
+    youtubeDuration: "16 mnt · Rilis 2025",
     intuition:
       "Mencari nama teman di buku telepon yang diacak memaksa kamu membaca satu per satu dari halaman 1 sampai 1000 (**O(n)**). Tapi kalau kamu punya indeks loker berbasis nama (**Hash Map / `Set`**), kamu langsung lompat ke loker yang tepat dalam 1 langkah (**O(1)**)—entah datanya 10 orang atau 1 juta orang!",
     miniGlossary: [
@@ -375,10 +409,10 @@ const fastCount = totalLessons.filter((id) => completedSet.has(id)).length;`,
     },
   },
   "terminal-cli-lingkungan-developer": {
-    youtubeUrl: "https://www.youtube.com/watch?v=GlVP1tqc240",
-    youtubeTitle: "Belajar Algoritma & Dasar Pemrograman",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "30 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=mABpAI-pCw0",
+    youtubeTitle: "Command Line Basics for Beginners - Full Course (2026)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "45 mnt · Rilis 2026",
     intuition:
       "Terminal itu seperti setir manual mobil: awalnya kelihatan lebih sepi dibanding klik-klik folder di File Explorer, tapi begitu terbiasa kamu bisa menjalankan server, migrasi database, tes otomatis, dan commit Git hanya dengan 3 baris ketikan cepat.",
     miniGlossary: [
@@ -408,10 +442,10 @@ NODE_ENV="development"`,
 
   // TRACK 02 — HTML & CSS & TAILWIND
   "semantic-html5-aksesibilitas": {
-    youtubeUrl: "https://www.youtube.com/watch?v=NBZ9Ro6UKV8",
-    youtubeTitle: "HTML Dasar : Pendahuluan HTML (1/13)",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "15 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=lhiYp0xya4A",
+    youtubeTitle: "HTML Full Course for Beginners (2026)",
+    youtubeChannel: "Coder Coder",
+    youtubeDuration: "2 jam 5 mnt · Rilis 2026",
     intuition:
       "Kalau seluruh halaman web cuma diisi tag `<div>`, itu seperti menulis buku tanpa bab, tanpa judul, dan tanpa daftar isi. HTML semantik (`<header>`, `<nav>`, `<main>`, `<article>`, `<button>`) memberi tahu browser, Google, dan keyboard persis fungsi setiap elemen—dan tombol `<button>` otomatis bisa ditekan pakai `Enter` atau `Space` tanpa nulis kode JS tambahan.",
     miniGlossary: [
@@ -453,10 +487,10 @@ button { padding: 10px 14px; background: #0f766e; color: #fff; border: none; bor
     },
   },
   "box-model-flexbox-css-grid": {
-    youtubeUrl: "https://www.youtube.com/watch?v=-J372iDFU8Y",
-    youtubeTitle: "APA ITU FLEXBOX? | Bagian 1 - Pendahuluan",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "31 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=nbsz6muQRT4",
+    youtubeTitle: "Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (2025)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "2 jam 14 mnt · Rilis 2025",
     intuition:
       "Rumus gampang biar nggak pernah ketukar lagi: **Flexbox** itu seperti rak antrean 1 arah (kiri ke kanan atau atas ke bawah — cocok untuk navbar, baris tombol, badge). **CSS Grid** itu seperti papan catur 2 arah sekaligus (baris DAN kolom — cocok untuk grid kartu kursus dan layout halaman).",
     miniGlossary: [
@@ -497,9 +531,9 @@ body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background:
   },
   "utility-first-design-tokens-tailwind": {
     youtubeUrl: "https://www.youtube.com/watch?v=VklI5-WvCCc",
-    youtubeTitle: "Tutorial Tailwind CSS 4.0",
+    youtubeTitle: "Tutorial Tailwind CSS 4.0 (Bahasa Indonesia)",
     youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "54 mnt",
+    youtubeDuration: "54 mnt · Rilis 2025",
     intuition:
       "Menulis CSS terpisah sering bikin kamu bolak-balik 2 file sambil mikir nama class seperti `.card-wrapper-inner-v2`. Tailwind menyatukan styling langsung di elemennya lewat utility kecil (`p-5`, `rounded-xl`, `flex`, `gap-3`), lalu **Design Token** (`--bg-surface`, `--accent-primary`) memastikan kalau kamu mau ganti tema terang ke gelap, semua komponen langsung ikut berubah serempak.",
     miniGlossary: [
@@ -538,7 +572,7 @@ p { color: var(--muted); font-size: 14px; margin-bottom: 0; }`,
     youtubeUrl: "https://www.youtube.com/watch?v=6biMWgD6_JY",
     youtubeTitle: "Tailwind CSS v4 Full Course 2026 | Master Tailwind in One Hour",
     youtubeChannel: "JavaScript Mastery",
-    youtubeDuration: "54 mnt",
+    youtubeDuration: "54 mnt · Rilis 2026",
     intuition:
       "Pernah buka web tutorial yang teksnya memanjang dari ujung kiri sampai ujung kanan monitor 24 inci? Mata cepat lelah mencari baris selanjutnya. Makanya media editorial & DataCraft selalu membatasi lebar paragraf di sekitar **65–72 karakter (`max-w-prose`)** dengan tinggi baris `1.75`.",
     miniGlossary: [
@@ -567,10 +601,10 @@ p { color: var(--muted); font-size: 14px; margin-bottom: 0; }`,
 
   // TRACK 03 — JAVASCRIPT
   "scope-closure-array-methods": {
-    youtubeUrl: "https://www.youtube.com/watch?v=PUiEP7PBfh0",
-    youtubeTitle: "ARRAY pada JAVASCRIPT : FOREACH & MAP",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "8 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=-SmwygW9XvU",
+    youtubeTitle: "Master JavaScript Arrays | map, filter, reduce, find Explained (2026)",
+    youtubeChannel: "Frontend to AI",
+    youtubeDuration: "54 mnt · Rilis 2026",
     intuition:
       "Anggap `map`, `filter`, dan `reduce` sebagai ban berjalan pabrik. `filter` menyaring barang yang lolos kualitas, `map` membungkus tiap barang ke bentuk baru, dan `reduce` menghitung total akhirnya—semuanya menghasilkan kotak baru tanpa merusak bahan mentah aslinya.",
     miniGlossary: [
@@ -603,10 +637,10 @@ console.log("Total sisa durasi:", remainingMinutes, "menit");`,
     },
   },
   "dom-manipulation-event-delegation": {
-    youtubeUrl: "https://www.youtube.com/watch?v=aT60R1cySLM",
-    youtubeTitle: "Javascript & DOM #1 - Pendahuluan",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "18 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=E99j3OtKXdA",
+    youtubeTitle: "Tutorial Manipulasi DOM JavaScript | Pilih, Ubah & Buat Elemen HTML (2026)",
+    youtubeChannel: "RStudios Inc.",
+    youtubeDuration: "1 jam 23 mnt · Rilis 2026",
     intuition:
       "DOM itu seperti remote control browser untuk seluruh tag HTML di layar. Dengan **Event Delegation**, alih-alih menempelkan 100 tombol alarm di 100 pintu kamar, kamu cukup pasang 1 resepsionis di lobi (`parent.addEventListener`) yang langsung tahu pintu nomor berapa yang diketuk.",
     miniGlossary: [
@@ -650,10 +684,10 @@ form.addEventListener("submit", (e) => {
     },
   },
   "event-loop-promise-async-await": {
-    youtubeUrl: "https://www.youtube.com/watch?v=SJLE9Gr2YHk",
-    youtubeTitle: "Belajar JavaScript Async - 14 Async Await",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "11 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=jzOy07fw2vY",
+    youtubeTitle: "JavaScript Event Loop & Asynchronous Programming (2026)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "46 mnt · Rilis 2026",
     intuition:
       "JavaScript hanya punya 1 koki (single-threaded). Kalau koki itu berdiri diam memelototi oven selama 10 menit (**synchronous blocking**), pelanggan lain tidak terlayani. Dengan **Promise & `async/await`**, koki memasang timer lalu lanjut menyiapkan pesanan lain, dan langsung mengambil kue begitu timer berbunyi!",
     miniGlossary: [
@@ -691,10 +725,10 @@ runDemo();`,
     },
   },
   "konsumsi-rest-api-error-recovery": {
-    youtubeUrl: "https://www.youtube.com/watch?v=GibDuafuAP8",
-    youtubeTitle: "Belajar JavaScript Async - 13 Fetch API",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "8 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=fTP3GneFcTs",
+    youtubeTitle: "Tutorial JavaScript Fetch API 2026 | Async, Promise & REST API",
+    youtubeChannel: "Future Coding Stars",
+    youtubeDuration: "7 mnt · Rilis 2026",
     intuition:
       "Jebakan klasik nomor 1 di `fetch()`: kalau server membalas `404 Not Found` atau `500 Error`, `fetch()` TIDAK masuk ke blok `catch`! Kamu wajib mengecek `if (!res.ok)` sendiri supaya UI bisa menampilkan pesan error yang sopan, bukan malah crash saat `res.json()`.",
     miniGlossary: [
@@ -732,10 +766,10 @@ runDemo();`,
 
   // TRACK 04 — TYPESCRIPT
   "type-system-interfaces-unions": {
-    youtubeUrl: "https://www.youtube.com/watch?v=C_C64faSO4c",
-    youtubeTitle: "Tutorial TypeScript Dasar (Bahasa Indonesia)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "2 jam 44 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=NNS4a9_nY44",
+    youtubeTitle: "TypeScript Crash Course (2026 Refresh)",
+    youtubeChannel: "Traversy Media",
+    youtubeDuration: "21 mnt · Rilis 2026",
     intuition:
       "JavaScript biasa seperti mengemudi di malam hari tanpa rambu: kamu baru tahu nabrak (`Cannot read properties of undefined`) setelah aplikasinya dibuka user. TypeScript menyalakan lampu sorot langsung di editor—begitu salah ketik properti atau lupa menangani kasus `error`, garis merah langsung muncul sebelum dijalankan.",
     miniGlossary: [
@@ -774,10 +808,10 @@ console.log(describeState({ status: "success", data: ["TS", "React", "SQL"] }));
     },
   },
   "generics-utility-types": {
-    youtubeUrl: "https://www.youtube.com/watch?v=Z14P9Svt_2w",
-    youtubeTitle: "Tutorial TypeScript Generic (Bahasa Indonesia)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "55 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=2-g9RIBp4D0",
+    youtubeTitle: "TypeScript Advanced Types: Generics, keyof, infer & Utility Types (2026)",
+    youtubeChannel: "Future Coding Stars",
+    youtubeDuration: "9 mnt · Rilis 2026",
     intuition:
       "Generic `<T>` itu seperti kotak kemasan transparan: kotaknya sama (`PaginatedResponse<T>`), tapi bisa dipakai membungkus `Course`, `User`, atau `Quiz` sambil tetap menjaga autocomplete isi di dalamnya.",
     miniGlossary: [
@@ -814,7 +848,7 @@ console.log("Page 2:", paginate(tracks, 2, 2));`,
     youtubeUrl: "https://www.youtube.com/watch?v=aJP1AbZSqz8",
     youtubeTitle: "TypeScript in React - Full Tutorial (2026)",
     youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "51 mnt",
+    youtubeDuration: "51 mnt · Rilis 2026",
     intuition:
       "Mengetik komponen React dengan TypeScript seperti punya asisten otomatis: setiap kali kamu memanggil `<CourseCard />`, editor langsung memberi tahu props apa yang wajib diisi dan langsung melarang value yang salah ketik.",
     miniGlossary: [
@@ -850,10 +884,10 @@ export function getBadgeLabel({ level }: BadgeProps): string {
 
   // TRACK 05 — FRONTEND REACT & NEXT.JS
   "thinking-in-react-derived-state": {
-    youtubeUrl: "https://www.youtube.com/watch?v=kcnwI_5nKyA",
-    youtubeTitle: 'Tutorial REACT "Paling Masuk Akal" untuk PEMULA',
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "1 jam 16 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=dCLhUialKPQ",
+    youtubeTitle: "React JS 19 Full Course 2025 | Build an App and Master React in 2 Hours",
+    youtubeChannel: "JavaScript Mastery",
+    youtubeDuration: "2 jam 7 mnt · Rilis 2025",
     intuition:
       "Bayangkan papan skor pertandingan: kamu cukup simpan **daftar gol** sebagai sumber kebenaran tunggal. Total skor bukan perlu dicatat manual di kertas terpisah (`useState` + `useEffect`), tapi cukup **dihitung langsung** dari daftar gol (Derived State) — mustahil tidak sinkron!",
     miniGlossary: [
@@ -887,10 +921,10 @@ console.log(computeProgress(lessons));`,
     },
   },
   "custom-hooks-form-interaktif": {
-    youtubeUrl: "https://www.youtube.com/watch?v=dCLhUialKPQ",
-    youtubeTitle: "React JS 19 Full Course 2025 | Build an App and Master React in 2 Hours",
-    youtubeChannel: "JavaScript Mastery",
-    youtubeDuration: "2 jam 7 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=CRZSGDUfgsw",
+    youtubeTitle: "React 19 Tutorials - Introduction to State & Interactive Forms (2025)",
+    youtubeChannel: "Codevolution",
+    youtubeDuration: "7 mnt · Rilis 2025",
     intuition:
       "Custom Hook itu seperti resep bumbu dasar yang kamu simpan di toples: kalau 5 halaman sama-sama butuh fitur *debounce* pencarian atau simpan preferensi tema, cukup buat 1 hook `useDebounce`, lalu panggil satu baris di mana saja.",
     miniGlossary: [
@@ -927,10 +961,10 @@ search("react");`,
     },
   },
   "server-vs-client-components-nextjs": {
-    youtubeUrl: "https://www.youtube.com/watch?v=Uog2o5kYbVU",
-    youtubeTitle: "5 Jam Belajar Next.js Yang Penting-Penting Aja",
-    youtubeChannel: "Nauval",
-    youtubeDuration: "5 jam 26 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=jZInNd6djz4",
+    youtubeTitle: "Next.js Tutorial 2026 (UPDATED) - Full Course App Router",
+    youtubeChannel: "ByteGrad",
+    youtubeDuration: "1 jam 28 mnt · Rilis 2026",
     intuition:
       "Di Next.js App Router, bayangkan **Server Component** sebagai dapur belakang yang memasak HTML lengkap langsung dari database (cepat, rahasia aman, 0 KB JS ke browser), sementara **Client Component (`'use client'`)** adalah tombol interaktif kecil di meja makan (seperti tombol Play, Bookmark, atau Editor Kode).",
     miniGlossary: [
@@ -966,10 +1000,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     },
   },
   "route-handlers-proteksi-sesi": {
-    youtubeUrl: "https://www.youtube.com/watch?v=HHlI_mea-uQ",
-    youtubeTitle: "Belajar Next.js untuk Pemula | Dari Nol Sampai Bisa Bikin Website Modern",
-    youtubeChannel: "Dirumahrafif",
-    youtubeDuration: "1 jam 37 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=bwRj1O30JWg",
+    youtubeTitle: "Next.js 15 Authentication COMPLETE Guide (+ Best Practices, Pitfalls)",
+    youtubeChannel: "ByteGrad",
+    youtubeDuration: "38 mnt · Rilis 2025",
     intuition:
       "Route Handler (`route.ts`) membuat satu proyek Next.js bisa merangkap frontend sekaligus backend REST API. Setiap endpoint mutasi (`POST`/`PATCH`/`DELETE`) ibarat pintu gudang: wajib cek validasi input sebelum menyentuh database.",
     miniGlossary: [
@@ -1005,7 +1039,7 @@ export async function POST(request: Request) {
     youtubeUrl: "https://www.youtube.com/watch?v=fBzm9zja2Y8",
     youtubeTitle: "Express JS Full Course From Beginner to Pro 2025 (Complete Backend Tutorial)",
     youtubeChannel: "GreatStack",
-    youtubeDuration: "3 jam 57 mnt",
+    youtubeDuration: "3 jam 57 mnt · Rilis 2025",
     intuition:
       "Middleware di Express bekerja seperti pos pemeriksaan bandara: sebelum penumpang (HTTP Request) masuk ke pesawat (Controller), ia melewati pos cek tiket (Auth), cek barang bawaan (Validasi JSON), dan kalau ada masalah semua diarahkan ke meja bantuan terpusat (Error Handler Middleware).",
     miniGlossary: [
@@ -1043,10 +1077,10 @@ runPipeline({ method: "POST", url: "/api/courses", body: { title: "Hi" } });`,
     },
   },
   "autentikasi-hashing-rbac": {
-    youtubeUrl: "https://www.youtube.com/watch?v=9ed3b0tSRvI",
-    youtubeTitle: "BELAJAR RESTFUL API (BAHASA INDONESIA)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "1 jam 51 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=-6PPHXdn3Ts",
+    youtubeTitle: "Node.js Security in Production 2026 | JWT, Cookies, CSRF, CORS",
+    youtubeChannel: "Sangam Mukherjee",
+    youtubeDuration: "2 jam 21 mnt · Rilis 2026",
     intuition:
       "Hashing password dengan **salt acak** itu seperti mencampur bahan unik ke setiap adonan sebelum dipanggang: meskipun dua orang memakai password sama persis (`rahasia123`), hasil hash mereka di database 100% berbeda sehingga tidak bisa ditebak lewat tabel rainbow.",
     miniGlossary: [
@@ -1080,9 +1114,9 @@ console.log("Admin kelola kursus:  ", can("admin", "manage:courses"));`,
   },
   "validasi-input-pagination-caching": {
     youtubeUrl: "https://www.youtube.com/watch?v=1EQ9RD8NonE",
-    youtubeTitle: "Type-Safe Express.js REST API dengan Prisma, TypeScript & Postgres (2026)",
+    youtubeTitle: "Type-Safe Express.js REST API + Prisma, TypeScript & Postgres (2026)",
     youtubeChannel: "Alex Rusin",
-    youtubeDuration: "25 mnt",
+    youtubeDuration: "25 mnt · Rilis 2026",
     intuition:
       "Validasi di frontend hanyalah pagar kebun yang ramah; validasi di backend adalah brankas besi. Siapa pun bisa menembak API langsung pakai Postman/curl, jadi backend WAJIB menyaring hanya kolom yang diizinkan (**Allowlist**).",
     miniGlossary: [
@@ -1117,10 +1151,10 @@ console.log("Hasil aman:", sanitizeSubmission(maliciousPayload));`,
     },
   },
   "background-jobs-structured-logging": {
-    youtubeUrl: "https://www.youtube.com/watch?v=OXfzNvzyZ6k",
-    youtubeTitle: "Membuat Todolist RESTful API dengan NodeJS | Tanpa Framework",
+    youtubeUrl: "https://www.youtube.com/watch?v=qSjMi02B_cU",
+    youtubeTitle: "Kamu Wajib Tahu Best Practice Logging Management (Bahasa Indonesia, 2026)",
     youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "30 mnt",
+    youtubeDuration: "40 mnt · Rilis 2026",
     intuition:
       "Saat kasir menerima pesanan katering 500 kotak, ia tidak membuat semua pelanggan di belakang ikut menunggu sampai 500 kotak matang. Ia memberi struk (`202 Accepted`) dan melempar pekerjaan ke tim dapur belakang (**Background Job Queue**).",
     miniGlossary: [
@@ -1150,10 +1184,10 @@ logSafe("info", "auth.login", { email: "dev@local", password: "SuperSecret123!" 
 
   // TRACK 06B — PHP 8 & LARAVEL 11
   "php8-modern-strict-types-enum": {
-    youtubeUrl: "https://www.youtube.com/watch?v=_P2t0lCzU-Q",
-    youtubeTitle: "TUTORIAL PHP OOP BAHASA INDONESIA",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "5 jam 13 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=ny4-hGENWVk",
+    youtubeTitle: "PHP Tutorial for Beginners - Modern PHP Crash Course (2025)",
+    youtubeChannel: "The Codeholic",
+    youtubeDuration: "1 jam 16 mnt · Rilis 2025",
     intuition:
       "Lupakan PHP lama yang campur aduk HTML & SQL dalam satu file. PHP 8 modern terasa setara TypeScript/C#: punya strict types, Enum asli, `readonly class`, dan `match` expression yang sangat bersih.",
     miniGlossary: [
@@ -1191,7 +1225,7 @@ enum CourseLevel: string {
     youtubeUrl: "https://www.youtube.com/watch?v=bvTbiPm1Wws",
     youtubeTitle: "Tutorial Laravel 12 Dasar Untuk Pemula (Bahasa Indonesia, 2025)",
     youtubeChannel: "Kenapa Coding",
-    youtubeDuration: "5 jam 45 mnt",
+    youtubeDuration: "5 jam 45 mnt · Rilis 2025",
     intuition:
       "MVC di Laravel itu seperti restoran profesional: **Route** adalah buku menu yang mengarahkan ke pelayan (**Controller**), **FormRequest** adalah pengecek ketersediaan bahan, **Model** mengambil bahan dari gudang database, dan **View / API Resource** menyajikan piring rapi ke meja.",
     miniGlossary: [
@@ -1226,10 +1260,10 @@ class StoreCourseRequest extends FormRequest
     },
   },
   "eloquent-relationships-n-plus-1": {
-    youtubeUrl: "https://www.youtube.com/watch?v=dW3-33iMYkk",
-    youtubeTitle: "Belajar Laravel 11 | 9. Eloquent ORM & Post Model",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "30 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=LSuWKUxWdeI",
+    youtubeTitle: "Laravel Eloquent Relationships Tutorial | Laravel Database Mastery (2026)",
+    youtubeChannel: "Code With Dary",
+    youtubeDuration: "1 jam 35 mnt · Rilis 2026",
     intuition:
       "Bayangkan kamu disuruh beli 50 barang di supermarket: **Lazy Loading (N+1)** berarti kamu bolak-balik kasir 50 kali demi beli 1 barang per trip! **Eager Loading (`with()`)** mengambil semua barang dalam 1 troli sekaligus—cuma 2 query total!",
     miniGlossary: [
@@ -1257,7 +1291,7 @@ $courses = Course::query()
     youtubeUrl: "https://www.youtube.com/watch?v=MOLZOXqaomM",
     youtubeTitle: "Learn Laravel from Scratch [Official Bootcamp 2025]",
     youtubeChannel: "Laravel & Josh Cirre",
-    youtubeDuration: "2 jam 3 mnt",
+    youtubeDuration: "2 jam 3 mnt · Rilis 2025",
     intuition:
       "Login cuma memastikan kamu penghuni apartemen; **Policy** memastikan kunci kamar 302 cuma bisa membuka kamar 302, bukan kamar tetangga 305 (mencegah IDOR).",
     miniGlossary: [
@@ -1286,10 +1320,10 @@ class NotePolicy
 
   // TRACK 07 — DATABASE ENGINEERING (LIVE SQL SANDBOX LIKE DATACRAFT!)
   "erd-normalisasi-foreign-key": {
-    youtubeUrl: "https://www.youtube.com/watch?v=gASJq0GtY6E",
-    youtubeTitle: "Tutorial Database Design (ERD & Normalisasi)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "1 jam 40 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=26ls5lNiijk",
+    youtubeTitle: "Relational Database Design – Full Course (2026)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "5 jam 55 mnt · Rilis 2026",
     intuition:
       "Normalisasi itu seperti merapikan lemari: daripada menuliskan ulang alamat lengkap pelanggan di 200 nota belanja (kalau pindah rumah harus ubah 200 nota!), cukup simpan alamat 1 kali di tabel `customers` lalu nota cukup mencatat nomor `customer_id`-nya saja.",
     miniGlossary: [
@@ -1317,10 +1351,10 @@ ORDER BY total_enrolled DESC;`,
     },
   },
   "sql-joins-agregasi-parameterized": {
-    youtubeUrl: "https://www.youtube.com/watch?v=iEeveYoD0SA",
-    youtubeTitle: "Tutorial PostgreSQL Database (Bahasa Indonesia)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "6 jam 5 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=oQRmL4ry5qw",
+    youtubeTitle: "PostgreSQL Full Course 2026 | Learn PostgreSQL in One Video",
+    youtubeChannel: "Sangam Mukherjee",
+    youtubeDuration: "4 jam 7 mnt · Rilis 2026",
     intuition:
       "`INNER JOIN` hanya menampilkan data yang punya pasangan di kedua tabel; `LEFT JOIN` mempertahankan semua data tabel kiri walaupun di tabel kanan belum ada pasangannya (nilainya jadi `NULL`). Hati-hati menaruh filter tabel kanan di `WHERE` karena itu diam-diam menghapus baris `NULL`!",
     miniGlossary: [
@@ -1347,10 +1381,10 @@ ORDER BY completed_courses DESC, enrolled_courses DESC;`,
     },
   },
   "btree-indexing-explain-acid": {
-    youtubeUrl: "https://www.youtube.com/watch?v=xYBclb-sYQ4",
-    youtubeTitle: "Tutorial MySQL Database Lengkap",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "5 jam+",
+    youtubeUrl: "https://www.youtube.com/watch?v=qVWSj_GGkB8",
+    youtubeTitle: "Performa Backend #01: Indexing Query Database, EXPLAIN ANALYZE & N+1 (2026)",
+    youtubeChannel: "SVAN",
+    youtubeDuration: "7 mnt · Rilis 2026",
     intuition:
       "Tanpa Index, database membaca 1 juta baris dari atas ke bawah (**SCAN**). Dengan B-Tree Index, database membelah pencarian jadi dua terus-menerus seperti mencari kata di kamus (**SEARCH USING INDEX**) — ketemu dalam 0,2 milidetik!",
     miniGlossary: [
@@ -1372,10 +1406,10 @@ WHERE student_id = 1 AND status = 'paid';`,
     },
   },
   "nosql-relational-redis-caching": {
-    youtubeUrl: "https://www.youtube.com/watch?v=HXV3zeQKqGY",
-    youtubeTitle: "SQL Tutorial - Full Database Course for Beginners",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "4 jam 20 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=u7fpf66AGTE",
+    youtubeTitle: "Best Practice Strategy Caching dengan Redis (Bahasa Indonesia, 2026)",
+    youtubeChannel: "Programmer Zaman Now",
+    youtubeDuration: "13 mnt · Rilis 2026",
     intuition:
       "Anggap PostgreSQL/SQLite sebagai lemari arsip permanen yang super rapi, sedangkan **Redis** adalah sticky-note di atas meja kerjamu: super cepat dibaca dalam mikrodetik untuk data yang sering ditanya berulang-ulang, tapi sifatnya sementara (punya TTL).",
     miniGlossary: [
@@ -1415,10 +1449,10 @@ console.log("Total query SQL aktual:", dbQueries);`,
 
   // TRACK 08 — SOFTWARE ENGINEERING
   "git-branching-conventional-commits": {
-    youtubeUrl: "https://www.youtube.com/watch?v=lTMZxWMjXQU",
-    youtubeTitle: "#1 APA ITU GIT & GITHUB?",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "25 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=mAFoROnOfHs",
+    youtubeTitle: "Git & GitHub Crash Course for Beginners [2026]",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "1 jam 21 mnt · Rilis 2025",
     intuition:
       "Git itu seperti tombol *Save Game* multi-slot dengan mesin waktu. **Branch** membiarkan kamu bereksperimen fitur baru di dunia paralel tanpa pernah merusak versi `main` yang sudah stabil.",
     miniGlossary: [
@@ -1446,10 +1480,10 @@ git commit -m "feat(learn): add embedded YouTube player and custom link editor"`
     },
   },
   "clean-code-solid-pragmatis": {
-    youtubeUrl: "https://www.youtube.com/watch?v=fQbTeNX1mvM",
-    youtubeTitle: "Tutorial Git & Workflow Engineering",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "2 jam",
+    youtubeUrl: "https://www.youtube.com/watch?v=K7iVBAQHN8I",
+    youtubeTitle: "6 Minutes to Finally Understand SOLID Principles (2026)",
+    youtubeChannel: "Neural Download",
+    youtubeDuration: "6 mnt · Rilis 2026",
     intuition:
       "Kode yang kamu tulis hari ini akan dibaca lagi oleh dirimu sendiri 3 bulan ke depan saat sudah lupa konteksnya. **Early Return** (tangani kasus gagal duluan lalu langsung `return`) bikin kode datar dan enak dibaca tanpa tangga `if/else` bertingkat.",
     miniGlossary: [
@@ -1479,10 +1513,10 @@ console.log(evaluateDailyGoal(90, 60));`,
     },
   },
   "testing-trophy-unit-integration-playwright": {
-    youtubeUrl: "https://www.youtube.com/watch?v=U78DNeeWik4",
-    youtubeTitle: "TUTORIAL NODEJS UNIT TEST (BAHASA INDONESIA)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "4 jam 2 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=jydYq7oAtD8",
+    youtubeTitle: "Software Testing Course – Playwright, E2E, and AI Agents (2026)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "1 jam 4 mnt · Rilis 2026",
     intuition:
       "Automated test itu seperti sabuk pengaman dan sensor rem otomatis: saat kamu me-refactor kode jam 11 malam, tes langsung memberi tahu dalam 1 detik kalau ada fitur lama yang tanpa sengaja rusak.",
     miniGlossary: [
@@ -1517,10 +1551,10 @@ assertEqual(calcPercent(4, 4), 100, "4 dari 4 = 100%");`,
 
   // TRACK 09 — DEVOPS, LINUX, DOCKER, NGINX, SECURITY
   "linux-cli-ssh-key-vps": {
-    youtubeUrl: "https://www.youtube.com/watch?v=6WatcfENsOU",
-    youtubeTitle: "Linux Crash Course for Beginners with Labs",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "2 jam 21 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=K2sN3oyQcFg",
+    youtubeTitle: "Setup VPS dan Konfigurasi SSH Wajib di 2025 (Bahasa Indonesia)",
+    youtubeChannel: "Kelas Terbuka",
+    youtubeDuration: "28 mnt · Rilis 2025",
     intuition:
       "Menyewa VPS Linux tanpa SSH key dan firewall itu seperti menaruh rumah di pinggir jalan raya dengan kunci menempel di pintu. Pasang **SSH key `ed25519`** + **UFW firewall** hanya untuk port `22`, `80`, `443` — selesai dalam 5 menit, server langsung jauh lebih aman.",
     miniGlossary: [
@@ -1544,10 +1578,10 @@ chmod 600 .env`,
     },
   },
   "docker-multistage-nginx-ssl": {
-    youtubeUrl: "https://www.youtube.com/watch?v=3_yxVjV88Zk",
-    youtubeTitle: "TUTORIAL DOCKER DASAR (BAHASA INDONESIA)",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "3 jam 4 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=rjjES5IsPdg",
+    youtubeTitle: "Learn Docker – Full DevOps Course for Deploying Containerized Apps (2026)",
+    youtubeChannel: "freeCodeCamp.org",
+    youtubeDuration: "7 jam 30 mnt · Rilis 2026",
     intuition:
       "Docker itu seperti kontainer kapal laut: entah dipindahkan dari laptop Windows-mu ke VPS Ubuntu atau server Cloud, isi di dalamnya (versi Node, dependency, konfigurasi) 100% identik—tamat sudah alasan klasik *'tapi di laptopku jalan kok!'*",
     miniGlossary: [
@@ -1577,10 +1611,10 @@ chmod 600 .env`,
     },
   },
   "cicd-github-actions-pipeline": {
-    youtubeUrl: "https://www.youtube.com/watch?v=j5Zsa_eOXeY",
-    youtubeTitle: "DevOps Engineering Course for Beginners",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "2 jam 18 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=B7GM6F3BP6A",
+    youtubeTitle: "CI/CD Made Simple: Build a Real Pipeline (2026)",
+    youtubeChannel: "Traversy Media",
+    youtubeDuration: "35 mnt · Rilis 2026",
     intuition:
       "CI/CD GitHub Actions adalah satpam otomatis di repository GitHub-mu: setiap kali kamu `git push`, robot langsung menjalankan `typecheck`, `test`, dan `build` di komputer bersih agar kode error tidak pernah masuk ke `main`.",
     miniGlossary: [
@@ -1610,10 +1644,10 @@ jobs:
     },
   },
   "keamanan-aplikasi-web-owasp": {
-    youtubeUrl: "https://www.youtube.com/watch?v=wY5pQOTsGaA",
-    youtubeTitle: "How to Deploy, Secure, and Automate Full-Stack Web Apps",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "10 jam 29 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=k9o7AbjLDTs",
+    youtubeTitle: "OWASP Top 10 Full Course — All 10 Web Vulnerabilities Explained (2026)",
+    youtubeChannel: "High Level Cyber",
+    youtubeDuration: "1 jam 44 mnt · Rilis 2026",
     intuition:
       "Keamanan web tidak harus rumit: 80% kebocoran nyata terjadi cuma karena 4 hal dasar — query SQL disambung string, input HTML dirender mentah (`innerHTML`), tidak cek pemilik data (`user_id`), atau API key tidak sengaja ter-commit ke GitHub.",
     miniGlossary: [
@@ -1646,10 +1680,10 @@ console.log("Data URI XSS: ", isSafeExternalUrl("data:text/html,<script>alert(1)
 
   // TRACK 10 — UI/UX & FIGMA
   "ia-user-flow-hierarki-visual": {
-    youtubeUrl: "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
-    youtubeTitle: "Tutorial Desain UI / UX – Wireframe, Mockup & Desain di Figma",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "1 jam 26 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=AaRQXhEzCqc",
+    youtubeTitle: "Belajar Figma dari Nol 2026 Era AI | Tutorial Figma Pemula (Bahasa Indonesia)",
+    youtubeChannel: "UX Orbit Design",
+    youtubeDuration: "20 mnt · Rilis 2026",
     intuition:
       "Desain anti-slop itu sederhana: **kurangi kebisingan, naikkan kejelasan**. Jangan kasih gradien neon, border warna-warni, dan 12 judul berangka kaku di satu halaman—biarkan mata langsung menangkap 1 fokus utama (video + inti materi + editor kode).",
     miniGlossary: [
@@ -1682,7 +1716,7 @@ button { width: 100%; padding: 11px 14px; border: 0; border-radius: 10px; backgr
     youtubeUrl: "https://www.youtube.com/watch?v=AmDKFOXD_Jg",
     youtubeTitle: "Belajar Figma dari Nol 2025 | Tutorial Figma Pemula Bahasa Indonesia",
     youtubeChannel: "UX Orbit Design",
-    youtubeDuration: "22 mnt",
+    youtubeDuration: "57 mnt · Rilis 2025",
     intuition:
       "Aksesibilitas seperti tanjakan kursi roda di trotoar: dibuat untuk pengguna difabel, tapi akhirnya dinikmati semua orang (pengguna koper, stroller, hingga developer yang ngebut pakai shortcut keyboard).",
     miniGlossary: [
@@ -1710,9 +1744,9 @@ button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; backgrou
   },
   "figma-autolayout-token-ke-kode": {
     youtubeUrl: "https://www.youtube.com/watch?v=23lJ2YAnlC8",
-    youtubeTitle: "Figma Website Design Tutorial 2026",
+    youtubeTitle: "Figma Website Design Tutorial 2026 (Auto-Layout & Design System)",
     youtubeChannel: "Codex Community",
-    youtubeDuration: "26 mnt",
+    youtubeDuration: "1 jam 20 mnt · Rilis 2026",
     intuition:
       "Auto-Layout di Figma literally adalah **Flexbox** dengan nama lain: `Horizontal` = `flex-row`, `Vertical` = `flex-col`, `Gap` = `gap-*`, `Fill container` = `flex-1` / `w-full`.",
     miniGlossary: [
@@ -1740,10 +1774,10 @@ button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; backgrou
 
   // TRACK 11 — DATA ENGINEERING & ANALYTICS (LIVE SQL SANDBOX!)
   "cte-sql-window-functions": {
-    youtubeUrl: "https://www.youtube.com/watch?v=mXW7JHJM34k",
-    youtubeTitle: "Intuitive SQL For Data Analytics - Tutorial",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "11 jam",
+    youtubeUrl: "https://www.youtube.com/watch?v=wp8f2ShK9Ro",
+    youtubeTitle: "Window Functions in PostgreSQL (2026)",
+    youtubeChannel: "Alex The Analyst",
+    youtubeDuration: "14 mnt · Rilis 2026",
     intuition:
       "Kalau `GROUP BY` meremas 10 baris menjadi 1 baris ringkasan, **Window Function (`OVER(...)`)** seperti memasang kacamata X-ray: kamu tetap melihat semua 10 baris detailnya SEMBARI menambahkan kolom peringkat (`ROW_NUMBER`) atau total kumulatif (`SUM OVER`) di sampingnya!",
     miniGlossary: [
@@ -1774,10 +1808,10 @@ FROM paid_orders;`,
     },
   },
   "python-pembersihan-data-etl": {
-    youtubeUrl: "https://www.youtube.com/watch?v=fmZX-5r0t5E",
-    youtubeTitle: "Belajar Pemrograman Python Dasar untuk Pemula",
-    youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "5 jam 11 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=R0nctNQh-Kg",
+    youtubeTitle: "Build an End-to-End ETL Pipeline with Python & PostgreSQL (2026)",
+    youtubeChannel: "Data Network",
+    youtubeDuration: "32 mnt · Rilis 2026",
     intuition:
       "Pipeline **ETL** itu seperti dapur pembersih sayuran: **Extract** ambil bahan mentah dari pasar (CSV/API), **Transform** cuci buang bagian busuk & potong seragam, lalu **Load** masukkan ke kulkas (database) memakai `UPSERT` supaya kalau dijalankan 2x stok tidak terhitung ganda.",
     miniGlossary: [
@@ -1818,10 +1852,10 @@ console.log(runTransform(rawCsvRows));`,
     },
   },
   "dashboard-metrik-fungsional": {
-    youtubeUrl: "https://www.youtube.com/watch?v=EsDFiZPljYo",
-    youtubeTitle: "Data Analysis with Python Course (Part 1)",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "1 jam 9 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=keDIUQCVhtA",
+    youtubeTitle: "Learn Power BI - Full Data Analyst Course for 2026",
+    youtubeChannel: "Boot.dev & Alex The Analyst",
+    youtubeDuration: "4 jam 38 mnt · Rilis 2026",
     intuition:
       "Jangan penuhi dashboard dengan 10 grafik donat hiasan. Dashboard yang hebat menjawab satu pertanyaan nyata dalam 2 detik: *'Apa yang harus saya kerjakan selanjutnya?'*",
     miniGlossary: [
@@ -1851,9 +1885,9 @@ ORDER BY completion_rate_pct DESC;`,
   // TRACK 12 — AI-ASSISTED DEV & RAG
   "workflow-ai-coding-verifikasi": {
     youtubeUrl: "https://www.youtube.com/watch?v=qdACQMgAF-k",
-    youtubeTitle: "Code with AI Agent",
+    youtubeTitle: "Code with AI Agent (Bahasa Indonesia)",
     youtubeChannel: "Programmer Zaman Now",
-    youtubeDuration: "35 mnt",
+    youtubeDuration: "45 mnt · Rilis 2025",
     intuition:
       "Memakai AI coding agent saat belajar itu seperti punya mentor privat 24 jam — TAPI kalau kamu cuma copy-paste tanpa baca diff dan tanpa menjalankan tes, otot problem-solving-mu tidak pernah tumbuh. Selalu minta penjelasan *mengapa*, baca kodenya, lalu uji sendiri!",
     miniGlossary: [
@@ -1883,9 +1917,9 @@ Batasan:
   },
   "arsitektur-rag-chunking-embeddings": {
     youtubeUrl: "https://www.youtube.com/watch?v=d-VKYF4Zow0",
-    youtubeTitle: "Build and Deploy a RAG Chatbot with JavaScript, LangChain.js, Next.js",
+    youtubeTitle: "Build and Deploy a RAG Chatbot with JavaScript, LangChain.js & Next.js",
     youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "1 jam 50 mnt",
+    youtubeDuration: "2 jam 15 mnt · Rilis 2025",
     intuition:
       "LLM standar itu seperti siswa ujian *closed-book* yang suka mengarang kalau lupa. **RAG (Retrieval-Augmented Generation)** mengubahnya jadi ujian *open-book*: sebelum menjawab, sistem mencarikan 3–5 paragraf paling relevan dari catatanmu sendiri, lalu menyuruh LLM menjawab HANYA dari halaman itu plus mencantumkan nomor halamannya!",
     miniGlossary: [
@@ -1928,7 +1962,7 @@ console.log("Chunk ditemukan:", hits);`,
     youtubeUrl: "https://www.youtube.com/watch?v=I7_WXKhyGms",
     youtubeTitle: "RAG & MCP Fundamentals – A Hands-On Crash Course",
     youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "1 jam 39 mnt",
+    youtubeDuration: "1 jam 12 mnt · Rilis 2025",
     intuition:
       "Jangan pernah menaruh API key OpenAI/Gemini di kode frontend browser—dalam 5 detik siapa pun bisa membacanya di tab Network! Selalu lewatkan lewat endpoint backend milikmu (`/api/ai/...`) yang sudah dipasangi batas panjang teks dan rate limit.",
     miniGlossary: [
@@ -1968,10 +2002,10 @@ console.log("Valid:", validateQuizJson({
 
   // TRACK 13 — CAPSTONE PROJECT
   "strategi-vertical-slice-1-4-jam": {
-    youtubeUrl: "https://www.youtube.com/watch?v=MCVkMmYL-aY",
-    youtubeTitle: "Membuat Website Kedai Kopi Kenangan Senja dari 0",
-    youtubeChannel: "Web Programming UNPAS (WPU)",
-    youtubeDuration: "1 jam 58 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=vCIsrOGNhas",
+    youtubeTitle: "Next.js 16 Full Course 2026 | Build & Deploy Production Full-Stack App",
+    youtubeChannel: "PedroTech & MongoDB",
+    youtubeDuration: "5 jam 34 mnt · Rilis 2026",
     intuition:
       "Kalau kamu cuma punya waktu 1 jam di hari biasa dan 3–4 jam pas lagi niat, JANGAN bikin 20 halaman mockup sekaligus. Bikin **1 irisan vertikal penuh** (misal: fitur tambah catatan → simpan SQLite → tampil di layar) dalam 1 sesi. Begitu selesai 1 fitur yang beneran jalan, rasa semangat belajarmu langsung naik drastis!",
     miniGlossary: [
@@ -2002,10 +2036,10 @@ console.log("Niat (2 jam/hari = 14 jam/minggu): ", estimateFinish(48, 14));`,
     },
   },
   "dokumentasi-portofolio-technical-interview": {
-    youtubeUrl: "https://www.youtube.com/watch?v=KjY94sAKLlw",
-    youtubeTitle: "Next.js React Framework Course – Build and Deploy a Full Stack App",
-    youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "4 jam 47 mnt",
+    youtubeUrl: "https://www.youtube.com/watch?v=I1V9YWqRIeI",
+    youtubeTitle: "Next.js 16 Full Course | Build & Deploy Production-Ready Full Stack App",
+    youtubeChannel: "JavaScript Mastery",
+    youtubeDuration: "4 jam 10 mnt · Rilis 2025",
     intuition:
       "Portofolio terbaik bukan yang paling ramai animasi, tapi yang saat pewawancara bertanya *'Kenapa kamu pilih desain database ini?'* — kamu bisa menjawab tenang karena kamu sendiri yang membangun dan mengujinya.",
     miniGlossary: [
@@ -2034,10 +2068,10 @@ npm install && npm run dev
     },
   },
   "pre-launch-quality-gate": {
-    youtubeUrl: "https://www.youtube.com/watch?v=6ChzCaljcaI",
-    youtubeTitle: "Build a Full Stack AI Note Taking App with Next.js and Supabase",
+    youtubeUrl: "https://www.youtube.com/watch?v=wY5pQOTsGaA",
+    youtubeTitle: "How to Deploy, Secure, and Automate Full-Stack Web Apps (2026)",
     youtubeChannel: "freeCodeCamp.org",
-    youtubeDuration: "2 jam 26 mnt",
+    youtubeDuration: "10 jam 29 mnt · Rilis 2026",
     intuition:
       "Sebelum pamer link proyekmu ke teman atau HRD, lakukan **tes 5 menit yang sering dilupakan**: buka di mode HP `375px`, tekan `F5` (reload) setelah menyimpan data, dan cek tab Console pastikan nol error merah.",
     miniGlossary: [

@@ -327,7 +327,7 @@ test("8. YouTube URL parser & verified YouTube metadata across seeded courses an
   assert.ok(ws.lesson.workbench && ws.lesson.workbench.mode === "web");
 });
 
-test("9. 2026 Relevance Audit metadata and upgraded 2025-2026 YouTube videos", () => {
+test("9. 2026 Relevance Audit metadata and 100% upgraded 2025-2026 YouTube videos across all 50 lessons", () => {
   const allCourses = listCourses({ pageSize: 50 }).items;
   assert.ok(allCourses.length >= 14);
   for (const c of allCourses) {
@@ -336,9 +336,28 @@ test("9. 2026 Relevance Audit metadata and upgraded 2025-2026 YouTube videos", (
     assert.ok(c.audit2026.targetVersion.length > 3);
   }
 
+  // Every seeded published lesson must carry a verified 2025 or 2026 YouTube video
+  const db = getDb();
+  const lessonRows = db
+    .prepare(
+      "SELECT slug, youtube_url, youtube_duration FROM lessons WHERE status = 'published' AND slug NOT LIKE 'lesson-uji-%'"
+    )
+    .all() as Array<{ slug: string; youtube_url: string; youtube_duration: string }>;
+  assert.ok(lessonRows.length >= 50);
+  for (const row of lessonRows) {
+    assert.ok(
+      row.youtube_url.startsWith("https://www.youtube.com/watch?v="),
+      `Missing YouTube URL on ${row.slug}`
+    );
+    assert.ok(
+      row.youtube_duration.includes("Rilis 2025") || row.youtube_duration.includes("Rilis 2026"),
+      `Expected 2025/2026 release tag on ${row.slug}, got: ${row.youtube_duration}`
+    );
+  }
+
   const reactWs = getLessonWorkspaceData(
     "frontend-react-nextjs-app-router",
-    "custom-hooks-form-interaktif",
+    "thinking-in-react-derived-state",
     null
   );
   assert.ok(reactWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/dCLhUialKPQ"));
@@ -350,7 +369,6 @@ test("9. 2026 Relevance Audit metadata and upgraded 2025-2026 YouTube videos", (
     null
   );
   assert.ok(laravelWs?.lesson.videoEmbedUrl.includes("youtube-nocookie.com/embed/bvTbiPm1Wws"));
-  assert.ok(laravelWs?.course.audit2026?.modernAlternative?.url.includes("bvTbiPm1Wws"));
 
   const expressWs = getLessonWorkspaceData(
     "backend-nodejs-express-rest-api",

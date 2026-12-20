@@ -7,10 +7,10 @@
 ## Key Capabilities
 
 - **Zero-Login Personal Studio Mode:** Open directly and learn — progress tracking, bookmarks, personal notes, quiz scores, project milestones, custom YouTube links, and CMS authoring save straight to your local SQLite database (`data/stackcraft.db`) without login friction. *(Multi-user auth can be re-enabled anytime via `REQUIRE_LOGIN=true`.)*
-- **YouTube-First Curriculum & 2026 Relevance Audit (`/courses`, `/courses/[slug]`, `/learn/[courseSlug]/[lessonSlug]`):**
-  - Every course links to curated real YouTube playlists + secondary creator playlists (WPU / Sandhika Galih, Programmer Zaman Now, Kenapa Coding, JavaScript Mastery, freeCodeCamp.org, Traversy Media).
-  - Upgraded fast-moving tracks with **verified 2025–2026 tutorials** (React 19, TypeScript in React 2026, Tailwind CSS v4 2026, Express 2025–2026, Laravel 12 Bahasa Indonesia 2025, CSS Subgrid & Container Queries 2026).
-  - Every course & lesson displays a **2026 Relevance Audit Badge** (`Evergreen 2026`, `Terkini 2025–2026`, or `Ada Update 2026`) and a **"Catatan Update 2026 (Perbedaan dari Video)"** card with 1-click switching to the latest 2025–2026 tutorial or custom YouTube URL saved straight to SQLite.
+- **YouTube-First Curriculum & 100% 2025–2026 Video Audit (`/courses`, `/courses/[slug]`, `/learn/[courseSlug]/[lessonSlug]`):**
+  - **All 50/50 seeded lessons across all 14 tracks** use **verified 2025–2026 YouTube tutorials** with visible release-year labels (`Rilis 2025` / `Rilis 2026`) — covering HTTP/Browser 2026, HTML5 2026, Flexbox/Grid & Tailwind CSS v4 (2025–2026), JS Modern/DOM/Event Loop/Fetch 2026, TypeScript 2026, React 19 & Next.js 15/16 (2025–2026), Express 2025–2026 + PZN Logging 2026, PHP 8 & Laravel 12 Indo (2025–2026), PostgreSQL/Indexing/Redis PZN 2026, Git/SOLID/Playwright 2026, VPS/Docker/CI-CD/OWASP 2025–2026, Figma Era AI 2026, Python ETL/SQL Analytics 2026, AI Agent/RAG/MCP, and Next.js 16 Production Capstone 2026.
+  - Classic Bahasa Indonesia playlists (WPU / Programmer Zaman Now) remain linked as optional secondary playlists alongside every course.
+  - Every course & lesson displays a **2026 Relevance Audit Badge** and a **"Catatan Update 2026 (Perbedaan dari Video)"** card with 1-click switching to alternative videos or custom YouTube URLs saved straight to SQLite.
 - **DataCraft-Style Live Interactive Coding Workbench (Inside Every Lesson + `/playground`):**
   - Powered by **CodeMirror 6** (`Ctrl+Enter` to run) with 4 modes: **HTML/CSS/JS Live Browser Preview** (Desktop/Mobile toggle), **JavaScript Live Sandbox Console**, **SQL Relational Sandbox** (in-memory SQLite with DataCraft-style Result Table & Schema Explorer), and **Backend Pattern & Solution Review Lab**.
 - **Student Dashboard (`/dashboard`)**:

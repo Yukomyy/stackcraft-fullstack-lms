@@ -405,7 +405,7 @@ export function LearningWorkspace({
               </div>
               <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-medium" style={{ color: "var(--fg-muted)" }}>
                 <span>
-                  Channel: <strong>{ytChannel}</strong> · Durasi: {lesson.youtubeDuration}
+                  Channel: <strong>{ytChannel}</strong> · {lesson.youtubeDuration}
                 </span>
                 {course.audit2026 && (
                   <RelevanceBadge
