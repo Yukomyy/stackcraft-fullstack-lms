@@ -16,9 +16,15 @@ import {
   Trash2,
 } from "lucide-react";
 import type { AuthUser, CourseCardItem, LearningPathSummary } from "@/types/lms";
+import {
+  FullStackVisualRoadmap,
+  type RoadmapCourseProgress,
+} from "@/components/FullStackVisualRoadmap";
 
 interface DashboardProps {
   user: AuthUser;
+  progressByCourse: Record<string, RoadmapCourseProgress>;
+  totalLessons: number;
   data: {
     dailyGoalMinutes: number;
     activePath: LearningPathSummary | null;
@@ -75,7 +81,12 @@ interface DashboardProps {
   };
 }
 
-export function DashboardClient({ user, data }: DashboardProps) {
+export function DashboardClient({
+  user,
+  data,
+  progressByCourse,
+  totalLessons,
+}: DashboardProps) {
   const router = useRouter();
   const [goalMinutes, setGoalMinutes] = useState(data.dailyGoalMinutes);
   const [activePathId, setActivePathId] = useState<number>(data.activePath?.id ?? 0);
@@ -178,6 +189,14 @@ export function DashboardClient({ user, data }: DashboardProps) {
           </Link>
         )}
       </section>
+
+      {/* Interactive Visual Fullstack Roadmap at Top of Dashboard */}
+      <FullStackVisualRoadmap
+        progressByCourse={progressByCourse}
+        totalLessons={totalLessons}
+        completedLessons={data.stats.completedLessons}
+        headingTitle="Peta Visual Roadmap Fullstack & Progress Live Kamu"
+      />
 
       {/* Actionable Real KPI Strip */}
       <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">

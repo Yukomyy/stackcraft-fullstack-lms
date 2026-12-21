@@ -4,6 +4,7 @@ import {
   Code2,
   Compass,
   LayoutDashboard,
+  Lightbulb,
   PlaySquare,
   Search,
 } from "lucide-react";
@@ -16,13 +17,27 @@ import {
   listLearningPaths,
 } from "@/lib/lms-service";
 import { CourseCard } from "@/components/CourseCard";
+import {
+  FullStackVisualRoadmap,
+  type RoadmapCourseProgress,
+} from "@/components/FullStackVisualRoadmap";
 
 export default async function HomePage() {
   const user = await getCurrentUser();
   const stats = getPlatformStats();
   const paths = listLearningPaths(user?.id);
   const categories = listCategories();
-  const featuredCourses = listCourses({ pageSize: 6, sort: "recommended" }, user?.id).items;
+  const allCourses = listCourses({ pageSize: 50, sort: "recommended" }, user?.id).items;
+  const featuredCourses = allCourses.slice(0, 6);
+  const progressByCourse: Record<string, RoadmapCourseProgress> = {};
+  for (const c of allCourses) {
+    progressByCourse[c.slug] = {
+      progressPercent: c.progressPercent ?? 0,
+      completedLessons: c.completedLessons ?? 0,
+      lessonCount: c.lessonCount,
+      firstLessonSlug: c.firstLessonSlug ?? null,
+    };
+  }
   const dash = user ? getStudentDashboard(user.id) : null;
 
   return (
@@ -59,10 +74,9 @@ export default async function HomePage() {
 
               <p className="max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "var(--fg-secondary)" }}>
                 Dirancang khusus buat belajar Fullstack mandiri <strong>1–4 jam/hari</strong>:
-                kurasi video pilihan dari <strong>WPU (Sandhika Galih)</strong>,{" "}
-                <strong>Programmer Zaman Now</strong>, dan <strong>freeCodeCamp</strong>, dilengkapi
-                penjelasan bahasa sehari-hari plus editor live HTML/CSS/JS &amp; SQL langsung di tiap
-                materi.
+                <strong> {stats.lessons} video YouTube 2025–2026</strong> terverifikasi lintas{" "}
+                <strong>{stats.courses} kursus</strong> lengkap dengan penjelasan bahasa
+                sehari-hari, peta visual roadmap interaktif, dan editor live HTML/CSS/JS &amp; SQL.
               </p>
 
               {/* Quick Catalog Search */}
@@ -85,7 +99,7 @@ export default async function HomePage() {
                     id="home-course-search"
                     name="q"
                     type="search"
-                    placeholder="Cari topik: Flexbox, TypeScript, Laravel 11, SQL, Docker..."
+                    placeholder="Cari topik: Flexbox, TypeScript, React 19, Laravel 12, AWS, SQL..."
                     className="input-field pl-9"
                   />
                 </div>
@@ -95,14 +109,18 @@ export default async function HomePage() {
                 </button>
               </form>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <Link href="/playground" className="btn-secondary">
                   <Code2 className="h-4 w-4" style={{ color: "var(--accent-primary)" }} aria-hidden="true" />
-                  Buka Live Playground
+                  Live Playground
                 </Link>
-                <Link href="/learning-paths" className="btn-secondary">
-                  <Compass className="h-4 w-4" style={{ color: "var(--accent-primary)" }} aria-hidden="true" />
-                  Pilih 1 Roadmap Fokus
+                <Link href="/full-courses" className="btn-secondary">
+                  <PlaySquare className="h-4 w-4 text-red-600" aria-hidden="true" />
+                  Full Course Ultimate
+                </Link>
+                <Link href="/tips-tricks" className="btn-secondary">
+                  <Lightbulb className="h-4 w-4" style={{ color: "var(--status-warning)" }} aria-hidden="true" />
+                  Tips &amp; Vault (50)
                 </Link>
               </div>
             </div>
@@ -214,6 +232,15 @@ export default async function HomePage() {
             </aside>
           </div>
         </div>
+      </section>
+
+      {/* Visual Fullstack Roadmap Flowchart (Interactive roadmap.sh-style Map) */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <FullStackVisualRoadmap
+          progressByCourse={progressByCourse}
+          totalLessons={stats.lessons}
+          completedLessons={dash?.stats.completedLessons ?? 0}
+        />
       </section>
 
       {/* Featured Courses */}

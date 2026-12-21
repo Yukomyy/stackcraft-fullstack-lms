@@ -2,8 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, Layers } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
-import { listLearningPaths } from "@/lib/lms-service";
+import {
+  getPlatformStats,
+  getStudentDashboard,
+  listCourses,
+  listLearningPaths,
+} from "@/lib/lms-service";
 import { DifficultyBadge } from "@/components/StatusBadge";
+import {
+  FullStackVisualRoadmap,
+  type RoadmapCourseProgress,
+} from "@/components/FullStackVisualRoadmap";
 
 export const metadata: Metadata = {
   title: "Learning Paths & Roadmap Fullstack",
@@ -14,9 +23,21 @@ export const metadata: Metadata = {
 export default async function LearningPathsPage() {
   const user = await getCurrentUser();
   const paths = listLearningPaths(user?.id);
+  const stats = getPlatformStats();
+  const dash = user ? getStudentDashboard(user.id) : null;
+  const allCourses = listCourses({ pageSize: 50 }, user?.id).items;
+  const progressByCourse: Record<string, RoadmapCourseProgress> = {};
+  for (const c of allCourses) {
+    progressByCourse[c.slug] = {
+      progressPercent: c.progressPercent ?? 0,
+      completedLessons: c.completedLessons ?? 0,
+      lessonCount: c.lessonCount,
+      firstLessonSlug: c.firstLessonSlug ?? null,
+    };
+  }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
       <div className="max-w-3xl">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)]">
           Learning Roadmaps
@@ -25,12 +46,18 @@ export default async function LearningPathsPage() {
           Pilih Satu Roadmap Belajar yang Fokus
         </h1>
         <p className="mt-2 text-sm text-[var(--color-muted-foreground)] sm:text-base">
-          Jangan mencoba mempelajari 4 framework backend sekaligus. Pilih 1 jalur sesuai target
-          kariermu, kerjakan rutin 1–4 jam/hari, dan tuntaskan proyek akhirnya.
+          Jangan mencoba mempelajari 4 framework backend sekaligus. Lihat gambaran utuhnya di peta
+          visual di bawah, lalu pilih 1 jalur sesuai target kariermu (1–4 jam/hari).
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <FullStackVisualRoadmap
+        progressByCourse={progressByCourse}
+        totalLessons={stats.lessons}
+        completedLessons={dash?.stats.completedLessons ?? 0}
+      />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {paths.map((path) => {
           const courses = path.courses ?? [];
           const totalLessons = courses.reduce((s, c) => s + c.lessonCount, 0);
