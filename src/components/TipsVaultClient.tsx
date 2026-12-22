@@ -519,6 +519,10 @@ export function TipsVaultClient({ items }: { items: TipVaultItem[] }) {
                         src={item.imagePath}
                         alt={item.title}
                         loading="lazy"
+                        onError={(e) => {
+                          const btn = e.currentTarget.parentElement;
+                          if (btn) btn.style.display = "none";
+                        }}
                         className="h-full w-full object-cover object-top transition-transform group-hover:scale-105"
                       />
                       <span

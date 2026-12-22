@@ -268,6 +268,10 @@ export function MobileTipsTab({
                     src={item.imagePath}
                     alt={item.title}
                     loading="lazy"
+                    onError={(e) => {
+                      const btn = e.currentTarget.parentElement;
+                      if (btn) btn.style.display = "none";
+                    }}
                     className="h-full w-full object-cover object-top"
                   />
                   <span

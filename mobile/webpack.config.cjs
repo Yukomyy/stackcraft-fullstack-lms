@@ -66,6 +66,7 @@ module.exports = {
         {
           from: path.resolve(__dirname, "../public/tips-vault"),
           to: path.resolve(__dirname, "dist/tips-vault"),
+          noErrorOnMissing: true,
         },
         {
           from: path.resolve(__dirname, "node_modules/sql.js/dist/sql-wasm.wasm"),
