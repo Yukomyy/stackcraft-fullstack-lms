@@ -45,6 +45,13 @@ import { parseYouTubeUrl } from "../lib/youtube";
 import { ULTIMATE_SEGMENTS } from "../db/ultimate-courses";
 import { TIPS_VAULT_ITEMS } from "../db/tips-vault";
 import {
+  BEDAH_REACT19_CHAPTERS,
+  BEDAH_REACT19_META,
+  BEDAH_REACT19_MODULES,
+  formatSecondsToTimestamp,
+  parseTimestampToSeconds,
+} from "../db/bedah-full-course";
+import {
   checkRateLimit,
   hashPassword,
   sanitizeUrl,
@@ -449,4 +456,33 @@ test("11. Tips, Trik & Fun Facts vault covers all 50 curated entries cleanly", (
   for (let n = 1; n <= 50; n++) {
     assert.ok(seenNumbers.has(n), `Missing reference number #${n}`);
   }
+});
+
+test("12. Bedah Full Course breaks down all 24 verified chapters of HuXn React 19 (M9O5AjEFzKw)", () => {
+  assert.equal(BEDAH_REACT19_META.videoId, "M9O5AjEFzKw");
+  assert.equal(BEDAH_REACT19_MODULES.length, 6);
+  assert.equal(BEDAH_REACT19_CHAPTERS.length, 24);
+  const modIds = new Set(BEDAH_REACT19_MODULES.map((m) => m.id));
+  for (let i = 0; i < BEDAH_REACT19_CHAPTERS.length; i++) {
+    const ch = BEDAH_REACT19_CHAPTERS[i];
+    assert.equal(ch.chapterNumber, i + 1);
+    assert.ok(modIds.has(ch.moduleId), `Invalid moduleId on ${ch.slug}`);
+    assert.ok(ch.endSeconds > ch.startSeconds, `Non-positive duration on ${ch.slug}`);
+    if (i > 0) {
+      assert.equal(
+        ch.startSeconds,
+        BEDAH_REACT19_CHAPTERS[i - 1].endSeconds,
+        `Gap or overlap between chapter ${i} and ${i + 1}`
+      );
+    }
+    assert.ok(ch.intuition.length > 40, `Short intuition on ${ch.slug}`);
+    assert.ok(ch.keyPoints.length >= 3, `Too few keyPoints on ${ch.slug}`);
+    assert.ok(ch.miniGlossary.length === 3, `Expected 3 glossary terms on ${ch.slug}`);
+    assert.ok(ch.workbench && ch.workbench.starterCode.length > 20, `Missing workbench on ${ch.slug}`);
+    assert.ok(ch.officialDocs.length >= 1, `Missing officialDocs on ${ch.slug}`);
+  }
+  assert.equal(BEDAH_REACT19_CHAPTERS[0].startSeconds, 0);
+  assert.equal(BEDAH_REACT19_CHAPTERS[23].endSeconds, BEDAH_REACT19_META.totalSeconds);
+  assert.equal(parseTimestampToSeconds("12:13:17"), 43997);
+  assert.equal(formatSecondsToTimestamp(43997), "12:13:17");
 });

@@ -11,6 +11,7 @@ import {
   FolderKanban,
   GraduationCap,
   Home,
+  Layers,
   LayoutDashboard,
   Lightbulb,
   Menu,
@@ -80,6 +81,12 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
         pathname.startsWith("/courses") ||
         pathname.startsWith("/learn") ||
         pathname.startsWith("/categories"),
+    },
+    {
+      href: "/bedah-course",
+      label: "Bedah Full Course",
+      icon: Layers,
+      active: pathname.startsWith("/bedah-course"),
     },
     {
       href: "/playground",
@@ -189,13 +196,13 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
           </div>
         </Link>
 
-        {/* Calm 4-Item Primary Navigation (Zero Login Clutter) */}
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-1">
+        {/* Calm 5-Item Primary Navigation (Zero Login Clutter) */}
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {primaryNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3.5 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-2.5 xl:px-3.5 py-2 text-sm xl:text-[15px] font-semibold whitespace-nowrap transition-colors"
               style={
                 item.active
                   ? {
@@ -215,7 +222,7 @@ export function SiteHeader({ user: _user }: { user: AuthUser | null }) {
               type="button"
               onClick={() => setToolsOpen((o) => !o)}
               aria-expanded={toolsOpen}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors cursor-pointer"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-2.5 xl:px-3.5 py-2 text-sm xl:text-[15px] font-semibold whitespace-nowrap transition-colors cursor-pointer"
               style={
                 isToolsActive || toolsOpen
                   ? {

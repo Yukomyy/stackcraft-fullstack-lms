@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookmarkCheck,
@@ -7,6 +8,7 @@ import {
   Circle,
   ExternalLink,
   FolderHeart,
+  Layers,
   ListVideo,
   Play,
   PlaySquare,
@@ -716,7 +718,16 @@ export function UltimateCoursesClient({ segments }: { segments: UltimateSegment[
                           ))}
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {item.url.includes("M9O5AjEFzKw") && (
+                            <Link
+                              href="/bedah-course"
+                              className="btn-primary h-8 px-3 text-xs"
+                            >
+                              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                              Bedah 24 Bab
+                            </Link>
+                          )}
                           {item.embedUrl && (
                             <button
                               type="button"

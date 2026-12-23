@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   Bookmark,
@@ -10,6 +10,7 @@ import {
   Circle,
   Clock,
   Compass,
+  Layers,
   NotebookPen,
   PlayCircle,
   Plus,
@@ -20,6 +21,8 @@ import {
   FullStackVisualRoadmap,
   type RoadmapCourseProgress,
 } from "@/components/FullStackVisualRoadmap";
+import { BEDAH_REACT19_CHAPTERS } from "@/db/bedah-full-course";
+import { loadBedahProgress } from "@/components/BedahCourseWorkspace";
 
 interface DashboardProps {
   user: AuthUser;
@@ -94,6 +97,14 @@ export function DashboardClient({
   const [newGoalDate, setNewGoalDate] = useState("");
   const [savingPref, setSavingPref] = useState(false);
   const [prefSavedMsg, setPrefSavedMsg] = useState<string | null>(null);
+  const [bedahDoneCount, setBedahDoneCount] = useState(0);
+  const [bedahLastSlug, setBedahLastSlug] = useState(BEDAH_REACT19_CHAPTERS[0].slug);
+
+  useEffect(() => {
+    const bp = loadBedahProgress();
+    setBedahDoneCount(bp.completedSlugs.length);
+    setBedahLastSlug(bp.lastChapterSlug);
+  }, []);
 
   async function savePreferences(nextMinutes: number, nextPathId: number) {
     setSavingPref(true);
@@ -188,6 +199,44 @@ export function DashboardClient({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         )}
+      </section>
+
+      {/* Bedah Full Course Spotlight Card (50+ Hours React 19) */}
+      <section className="surface-card p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
+            style={{
+              backgroundColor: "var(--accent-primary-soft)",
+              color: "var(--accent-primary)",
+            }}
+          >
+            <Layers className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+              <span style={{ color: "var(--accent-primary)" }}>Bedah Full Course · HuXn WebDev</span>
+              <span style={{ color: "var(--fg-muted)" }}>·</span>
+              <span style={{ color: "var(--fg-muted)" }}>
+                {bedahDoneCount}/{BEDAH_REACT19_CHAPTERS.length} Bab Selesai (50+ Jam)
+              </span>
+            </div>
+            <h2 className="mt-0.5 text-base font-extrabold truncate" style={{ color: "var(--fg-primary)" }}>
+              50+ Hours React.js 19 Monster Class — Pecah 6 Modul &amp; 24 Bab
+            </h2>
+            <p className="text-xs" style={{ color: "var(--fg-secondary)" }}>
+              Lanjut tonton langsung di timestamp bab terakhir lengkap dengan intuisi, Live Workbench, dan pelacak menit terakhir.
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href={`/bedah-course?bab=${bedahLastSlug}`}
+          className="btn-primary h-10 shrink-0 px-4 text-xs"
+        >
+          Buka Bedah Full Course
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* Interactive Visual Fullstack Roadmap at Top of Dashboard */}
