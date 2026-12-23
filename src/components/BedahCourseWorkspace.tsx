@@ -717,7 +717,7 @@ export function BedahCourseWorkspace({ initialSlug }: { initialSlug?: string }) 
                               {ch.title}
                             </h3>
                             <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--fg-secondary)" }}>
-                              {ch.indonesianSubtitle}
+                              <InlineRichText text={ch.indonesianSubtitle} />
                             </p>
                           </div>
 
@@ -913,7 +913,7 @@ export function BedahCourseWorkspace({ initialSlug }: { initialSlug?: string }) 
                   {String(activeChapter.chapterNumber).padStart(2, "0")}. {activeChapter.title}
                 </h2>
                 <p className="mt-1 text-sm sm:text-base" style={{ color: "var(--fg-secondary)" }}>
-                  {activeChapter.indonesianSubtitle}
+                  <InlineRichText text={activeChapter.indonesianSubtitle} />
                 </p>
               </div>
 
